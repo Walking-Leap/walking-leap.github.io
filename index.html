@@ -52,7 +52,7 @@
 <nav class="toc" aria-label="Sections">
   <div class="wrap">
     <a class="brand" href="#top"><img src="media/emoji/logo.png" alt="" width="26" height="26">Walking LEAP</a>
-    <a class="lnk" href="#videos">Videos</a>
+    <a class="lnk" href="#videos">Demos</a>
     <a class="lnk" href="#robot">Robot</a>
     <a class="lnk" href="#ppo"><i style="background: var(--ppo)"></i>PPO</a>
     <a class="lnk" href="#world-models">World models</a>
@@ -69,21 +69,60 @@
 <main class="wrap">
 
   <section id="videos">
-    <div class="hero3">
-      <div class="slot" data-video="media/hero-rwmu-real.mp4">
-        <div class="frame"><div class="ph"><img src="media/emoji/ok.png" alt=""><span>Real-hand video coming soon</span></div></div>
-        <div class="slot-cap"><span class="dot" style="background: var(--rwmu)"></span><b>RWM-U</b> on the real hand <span class="tag t-real">REAL</span></div>
-      </div>
-      <div class="slot" data-video="media/hero-supermimic.mp4">
-        <div class="frame"><div class="ph"><img src="media/emoji/rock.png" alt=""><span>Video coming soon</span></div></div>
-        <div class="slot-cap"><span class="dot" style="background: var(--sm)"></span><b>SuperMimic</b> on the hand (Brik)</div>
-      </div>
-      <div class="slot" data-video="media/hero-ppo-real.mp4">
-        <div class="frame"><div class="ph"><img src="media/emoji/thumbs-up.png" alt=""><span>Real-hand video coming soon</span></div></div>
-        <div class="slot-cap"><span class="dot" style="background: var(--ppo)"></span><b>PPO</b> on the real hand <span class="tag t-real">REAL</span></div>
+    <div class="kicker">Videos</div>
+    <h2>Demos</h2>
+    <div class="vrow">
+      <div class="vrow-head"><span class="dot" style="background: var(--ppo)"></span><b>PPO</b><span>the baseline</span><a href="#ppo">how it works →</a></div>
+      <div class="vgrid">
+        <div class="slot" data-video="media/videos/ppo-1.mp4">
+          <div class="frame"><div class="ph"><img src="media/emoji/wave.png" alt=""><span>Video coming soon</span></div></div>
+          <div class="slot-cap"><b>Walking forward</b> <span class="tag t-real">REAL</span></div>
+        </div>
+        <div class="slot" data-video="media/videos/ppo-2.mp4">
+          <div class="frame"><div class="ph"><img src="media/emoji/call-me.png" alt=""><span>Video coming soon</span></div></div>
+          <div class="slot-cap"><b>Turning</b> <span class="tag t-real">REAL</span></div>
+        </div>
+        <div class="slot" data-video="media/videos/ppo-3.mp4">
+          <div class="frame"><div class="ph"><img src="media/emoji/thumbs-up.png" alt=""><span>Video coming soon</span></div></div>
+          <div class="slot-cap"><b>Joystick steering</b> <span class="tag t-real">REAL</span></div>
+        </div>
       </div>
     </div>
-    <div class="draft"><b>Videos</b>Put the clips in <code>media/</code> as <code>hero-rwmu-real.mp4</code>, <code>hero-supermimic.mp4</code> and <code>hero-ppo-real.mp4</code>: each slot shows its video by itself once the file is there. Short (10-20 s), no sound, nothing else from the lab in the frame.</div>
+    <div class="vrow">
+      <div class="vrow-head"><span class="dot" style="background: var(--sm)"></span><b>SuperMimic</b><span>Brik's world model</span><a href="#supermimic">how it works →</a></div>
+      <div class="vgrid">
+        <div class="slot" data-video="media/videos/supermimic-1.mp4">
+          <div class="frame"><div class="ph"><img src="media/emoji/rock.png" alt=""><span>Video coming soon</span></div></div>
+          <div class="slot-cap"><b>Walking forward</b></div>
+        </div>
+        <div class="slot" data-video="media/videos/supermimic-2.mp4">
+          <div class="frame"><div class="ph"><img src="media/emoji/vulcan.png" alt=""><span>Video coming soon</span></div></div>
+          <div class="slot-cap"><b>Turning</b></div>
+        </div>
+        <div class="slot" data-video="media/videos/supermimic-3.mp4">
+          <div class="frame"><div class="ph"><img src="media/emoji/peace.png" alt=""><span>Video coming soon</span></div></div>
+          <div class="slot-cap"><b>Backing up</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="vrow">
+      <div class="vrow-head"><span class="dot" style="background: var(--rwmu)"></span><b>RWM-U</b><span>world model + real data</span><a href="#rwmu">how it works →</a></div>
+      <div class="vgrid">
+        <div class="slot" data-video="media/videos/rwmu-1.mp4">
+          <div class="frame"><div class="ph"><img src="media/emoji/ok.png" alt=""><span>Video coming soon</span></div></div>
+          <div class="slot-cap"><b>Walking forward</b> <span class="tag t-real">REAL</span></div>
+        </div>
+        <div class="slot" data-video="media/videos/rwmu-2.mp4">
+          <div class="frame"><div class="ph"><img src="media/emoji/point.png" alt=""><span>Video coming soon</span></div></div>
+          <div class="slot-cap"><b>Turning</b> <span class="tag t-real">REAL</span></div>
+        </div>
+        <div class="slot" data-video="media/videos/rwmu-3.mp4">
+          <div class="frame"><div class="ph"><img src="media/emoji/fist.png" alt=""><span>Video coming soon</span></div></div>
+          <div class="slot-cap"><b>Side by side with PPO</b> <span class="tag t-real">REAL</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="draft"><b>Videos</b>Put the clips in <code>media/videos/</code> as <code>ppo-1.mp4</code> to <code>ppo-3.mp4</code>, <code>supermimic-1.mp4</code> to <code>-3</code>, <code>rwmu-1.mp4</code> to <code>-3</code> (left to right): each slot shows its video by itself once the file is there. The titles are placeholders, rename them as you like. Short (10-20 s), no sound, nothing else from the lab in the frame.</div>
   </section>
 
   <section id="tldr" class="pending">
