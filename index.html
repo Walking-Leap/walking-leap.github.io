@@ -12,20 +12,31 @@
 <meta property="og:description" content="A LEAP Hand learns to walk on its fingertips: PPO, SuperMimic, RWM and RWM-U, in simulation and on the real hand.">
 <meta property="og:image" content="https://walking-leap.github.io/media/hand-model.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="media/emoji/favicon.png">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
+<div id="holo" aria-hidden="true">
+  <div class="film"></div>
+  <img class="float" src="media/emoji/peace.png" alt="" style="left: 3%; top: 16%; --rot: -12deg">
+  <img class="float" src="media/emoji/rock.png" alt="" style="right: 4%; top: 34%; --rot: 10deg; animation-delay: -4s">
+  <img class="float" src="media/emoji/thumbs-up.png" alt="" style="left: 5%; bottom: 9%; --rot: 8deg; animation-delay: -8s">
+  <img class="float" src="media/emoji/vulcan.png" alt="" style="right: 6%; bottom: 5%; --rot: -6deg; animation-delay: -11s">
+</div>
+
 <div class="draft-banner">Draft, work in progress. The yellow boxes are notes for Mathias and Brik: replace or delete each before the page is final. Add <code>?final</code> to the address to preview it without them.</div>
 
-<header class="top wrap">
-  <h1>Walking LEAP</h1>
+<header class="top wrap" id="top">
+  <div><span class="kicker">COMP 765 · McGill · Fall 2026</span></div>
+  <div><span class="title-row"><img src="media/emoji/logo.png" alt="" width="92" height="92"><h1>Walking LEAP</h1></span></div>
   <p class="sub">A LEAP Hand, turned palm down, learns to walk on its fingertips: PPO in simulation, motion imitation, and policies trained inside learned world models (SuperMimic, RWM, RWM-U), tested on the real hand.</p>
-  <div class="authors">Mathias Desrochers · Brik Meza</div>
-  <div class="affil">McGill University · COMP 765, World Models for Robotic Decision Making and Control · Fall 2026 course project</div>
+  <div class="authors"><a href="https://github.com/MathiasDesrochers">Mathias Desrochers</a><sup>1</sup><span class="sep">·</span><a href="https://github.com/BrikHMP18">Brik Meza</a><sup>1</sup></div>
+  <div class="affil"><sup>1</sup> McGill University · COMP 765, World Models for Robotic Decision Making and Control · course project</div>
   <div class="buttons">
     <a class="btn" href="https://github.com/BrikHMP18/walking-leap">Code</a>
     <a class="btn" href="https://huggingface.co/Autobrik/walking-leap">Models</a>
+    <a class="btn ghost" href="#team">Team</a>
     <a class="btn ghost" href="#cite">Cite</a>
   </div>
   <div class="legend-tags">
@@ -33,32 +44,47 @@
     <span><span class="tag t-twin">TWIN</span> our real control loop driving a simulated hand</span>
     <span><span class="tag t-real">REAL</span> measured on the real hand</span>
   </div>
+  <div class="hint">Psst: click anywhere on the page.</div>
 </header>
 
 <nav class="toc" aria-label="Sections">
   <div class="wrap">
-    <a href="#robot">Robot</a>
-    <a href="#ppo"><i style="background: var(--ppo)"></i>PPO</a>
-    <a href="#world-models">World models</a>
-    <a href="#supermimic"><i style="background: var(--sm)"></i>SuperMimic</a>
-    <a href="#rwm"><i style="background: var(--rwm)"></i>RWM</a>
-    <a href="#rwmu"><i style="background: var(--rwmu)"></i>RWM-U</a>
-    <a href="#sim-vs-real">Sim vs real</a>
-    <a href="#fails">What didn't work</a>
-    <a href="#refs">References</a>
-    <a href="#cite">Cite</a>
+    <a class="brand" href="#top"><img src="media/emoji/logo.png" alt="" width="26" height="26">Walking LEAP</a>
+    <a class="lnk" href="#videos">Videos</a>
+    <a class="lnk" href="#robot">Robot</a>
+    <a class="lnk" href="#ppo"><i style="background: var(--ppo)"></i>PPO</a>
+    <a class="lnk" href="#world-models">World models</a>
+    <a class="lnk" href="#supermimic"><i style="background: var(--sm)"></i>SuperMimic</a>
+    <a class="lnk" href="#rwm"><i style="background: var(--rwm)"></i>RWM</a>
+    <a class="lnk" href="#rwmu"><i style="background: var(--rwmu)"></i>RWM-U</a>
+    <a class="lnk" href="#sim-vs-real">Sim vs real</a>
+    <a class="lnk" href="#fails">Bloopers</a>
+    <a class="lnk" href="#team">Team</a>
+    <a class="lnk" href="#cite">Cite</a>
   </div>
 </nav>
 
 <main class="wrap">
 
-  <figure class="hero">
-    <video width="480" height="338" src="media/ppo-fast-twin.mp4" poster="media/ppo-fast-twin.jpg" autoplay muted loop playsinline></video>
-    <figcaption><span class="tag t-twin">TWIN</span> The fast walker (PPO), asked to walk straight at 65 mm/s.</figcaption>
-  </figure>
-  <div class="draft"><b>Hero video</b>Put the real RWM-U clip here (Mathias' videos). Real footage first; this sim clip moves down to the PPO section.</div>
+  <section id="videos">
+    <div class="hero3">
+      <div class="slot" data-video="media/hero-rwmu-real.mp4">
+        <div class="frame"><div class="ph"><img src="media/emoji/ok.png" alt=""><span>Real-hand video coming soon</span></div></div>
+        <div class="slot-cap"><span class="dot" style="background: var(--rwmu)"></span><b>RWM-U</b> on the real hand <span class="tag t-real">REAL</span></div>
+      </div>
+      <div class="slot" data-video="media/hero-supermimic.mp4">
+        <div class="frame"><div class="ph"><img src="media/emoji/rock.png" alt=""><span>Video coming soon</span></div></div>
+        <div class="slot-cap"><span class="dot" style="background: var(--sm)"></span><b>SuperMimic</b> on the hand (Brik)</div>
+      </div>
+      <div class="slot" data-video="media/hero-ppo-real.mp4">
+        <div class="frame"><div class="ph"><img src="media/emoji/thumbs-up.png" alt=""><span>Real-hand video coming soon</span></div></div>
+        <div class="slot-cap"><span class="dot" style="background: var(--ppo)"></span><b>PPO</b> on the real hand <span class="tag t-real">REAL</span></div>
+      </div>
+    </div>
+    <div class="draft"><b>Videos</b>Put the clips in <code>media/</code> as <code>hero-rwmu-real.mp4</code>, <code>hero-supermimic.mp4</code> and <code>hero-ppo-real.mp4</code>: each slot shows its video by itself once the file is there. Short (10-20 s), no sound, nothing else from the lab in the frame.</div>
+  </section>
 
-  <section id="tldr">
+  <section id="tldr" class="pending">
     <h2>In short</h2>
     <div class="draft"><b>Your words, 3 to 5 sentences</b>Facts to draw from:
       <ul>
@@ -73,6 +99,7 @@
   </section>
 
   <section id="robot">
+    <div class="kicker">Hardware</div>
     <h2><span class="bar" style="background: var(--ink)"></span>The robot</h2>
     <div class="grid2">
       <figure>
@@ -91,14 +118,18 @@
   </section>
 
   <section id="ppo">
+    <div class="kicker">Baseline</div>
     <h2><span class="bar" style="background: var(--ppo)"></span>PPO in simulation: the walker</h2>
     <p class="lede">The baseline, and the data source for the world models: a walker that goes forward and steers, trained with PPO [7] in mjlab [10] on MuJoCo Warp [9].</p>
     <div class="grid2">
       <figure>
+        <video width="480" height="338" src="media/ppo-fast-twin.mp4" poster="media/ppo-fast-twin.jpg" muted loop playsinline preload="none" data-auto></video>
+        <figcaption><span class="tag t-twin">TWIN</span> The fast walker, asked 65 mm/s straight.</figcaption>
+      </figure>
+      <figure>
         <video width="480" height="338" src="media/ppo-medium-twin.mp4" poster="media/ppo-medium-twin.jpg" muted loop playsinline preload="none" data-auto></video>
         <figcaption><span class="tag t-twin">TWIN</span> The medium walker, asked 35 mm/s straight. Three fingers step on a gait clock; the thumb drags.</figcaption>
       </figure>
-      <div class="draft"><b>Real PPO clip</b>The fast walker on the real table: straight, then full left, then full right.</div>
     </div>
 
     <div class="grid2">
@@ -147,6 +178,7 @@
   </section>
 
   <section id="world-models">
+    <div class="kicker">The idea</div>
     <h2>Learning inside a world model</h2>
     <p class="lede">A world model here is a network that predicts the hand's next state from its recent states and actions. Two ways to train a policy with one:</p>
     <div class="scroll-x">
@@ -161,8 +193,9 @@
   </section>
 
   <section id="supermimic">
+    <div class="kicker">World model · Brik</div>
     <h2><span class="bar" style="background: var(--sm)"></span>SuperMimic on the hand</h2>
-    <div class="draft"><b>Brik's section</b>Numbers from his run on Hugging Face (<code>runs/wm/2026-12-03_08-18-59_v0_s42</code>, iteration 20,000), read on 12-03. For Brik: is this the run he means; did it run on the real hand; the GPU; the PPO bar (his plan cites <code>brik_keyboard_v1</code>: 31.2 mm/s, +5.3/−4.1°/s, back 6.5; the bars below use <code>brik_keys_v5</code>'s row of his table); his video (<code>watch_wm.py</code>) and his words.</div>
+    <div class="draft"><b>Brik's section</b>Numbers from his run on Hugging Face (<code>runs/wm/2026-12-03_08-18-59_v0_s42</code>, iteration 20,000), read on 12-03. For Brik: is this the run he means; did it run on the real hand; the GPU; the PPO bar (his plan cites <code>brik_keyboard_v1</code>: 31.2 mm/s, +5.3/−4.1°/s, back 6.5; the bars below use <code>brik_keys_v5</code>'s row of his table); his video at the top (<code>media/hero-supermimic.mp4</code>) and his words.</div>
     <p class="lede">Brik's port of SuperMimic [4]. Each iteration: the policy plays in the simulator and fills a replay buffer; the world model is fit to 8-step windows of it; the policy improves by backpropagating the return of 32 imagined steps through the frozen model. Half the hands follow a gait clip, half get random keyboard commands; one policy serves both.</p>
 
     <div class="grid2">
@@ -204,6 +237,7 @@
   </section>
 
   <section id="rwm">
+    <div class="kicker">World model · Mathias</div>
     <h2><span class="bar" style="background: var(--rwm)"></span>RWM: PPO inside one world model</h2>
     <p class="lede">After Li, Krause and Hutter [2]: learn a neural copy of the simulator from recorded data, train PPO only in its imagined rollouts, then judge the policy in the real simulator.</p>
     <div class="steps">
@@ -246,6 +280,7 @@
   </section>
 
   <section id="rwmu">
+    <div class="kicker">World model + real data</div>
     <h2><span class="bar" style="background: var(--rwmu)"></span>RWM-U: real data and uncertainty</h2>
     <p class="lede">After Li, Krause and Hutter [3]. The same pipeline on the fast walker (asked 65 mm/s), with three changes:</p>
     <div class="grid3">
@@ -301,7 +336,7 @@
     </div>
 
     <h3>On the real hand</h3>
-    <div class="draft"><b>Real RWM-U video</b>Mathias' clips: straight, full left, full right. And the same-table run, fast PPO right after RWM-U with Record on, would make the comparison below fair.</div>
+    <div class="draft"><b>A fair comparison</b>Fast PPO right after RWM-U, on the same table, with Record on. Until then the bars below compare different sessions.</div>
     <div class="legend" style="margin-top: 10px"><span><span class="sw" style="background: var(--ppo)"></span>PPO, the fast walker</span><span><span class="sw" style="background: var(--rwmu)"></span>RWM-U, λ = 100</span></div>
     <div class="grid3">
       <div class="chart">
@@ -340,6 +375,7 @@
   </section>
 
   <section id="sim-vs-real">
+    <div class="kicker">Reality check</div>
     <h2>The simulator against the real hand</h2>
     <ul>
       <li>The real hand rocks about <b>10×</b> more in yaw at 3-10 Hz than the twin, and its tilt spreads about twice as wide. <span class="tag t-real">REAL</span> <span class="tag t-twin">TWIN</span></li>
@@ -349,6 +385,7 @@
   </section>
 
   <section id="fails">
+    <div class="kicker">Bloopers</div>
     <h2>What didn't work</h2>
     <div class="grid3">
       <figure>
@@ -366,7 +403,38 @@
     </div>
   </section>
 
-  <section id="thanks">
+  <section id="team">
+    <div class="kicker">Who</div>
+    <h2>Team</h2>
+    <div class="team">
+      <div class="team-card">
+        <div class="avatar"><img src="media/emoji/thumbs-up.png" alt=""></div>
+        <div>
+          <h4>Mathias Desrochers</h4>
+          <div class="aff">McGill University</div>
+          <div class="pills">
+            <a class="pill" href="https://github.com/MathiasDesrochers"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>GitHub</a>
+            <a class="pill" href="mailto:mathias.desrochers@mail.mcgill.ca"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>Email</a>
+          </div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="avatar"><img src="media/emoji/peace.png" alt=""></div>
+        <div>
+          <h4>Brik Meza</h4>
+          <div class="aff">McGill University</div>
+          <div class="pills">
+            <a class="pill" href="https://github.com/BrikHMP18"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>GitHub</a>
+            <a class="pill" href="https://huggingface.co/Autobrik"><span aria-hidden="true">🤗</span>Hugging Face</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="draft"><b>Team</b>Add what's missing: a LinkedIn or a website for each of you, and Brik's email if he wants one up. A photo can replace the hand.</div>
+  </section>
+
+  <section id="thanks" class="pending">
+    <div class="kicker">Thanks</div>
     <h2>Acknowledgements</h2>
     <div class="draft"><b>Your words, 2 or 3 lines</b>Facts to draw from:
       <ul>
@@ -379,6 +447,7 @@
   </section>
 
   <section id="refs">
+    <div class="kicker">Reading list</div>
     <h2>References</h2>
     <ol class="refs">
       <li>A. Kazemipour, H. Zheng, R. Katzschmann. Fingers as Legs: Learning Self-Supported Locomotion and Manipulation with an Anthropomorphic Hand. arXiv:2609.17172, 2026. <a href="https://arxiv.org/abs/2609.17172">arXiv</a> · <a href="https://srl-ethz.github.io/website-fingers-as-legs/">project page</a></li>
@@ -396,6 +465,7 @@
   </section>
 
   <section id="cite">
+    <div class="kicker">BibTeX</div>
     <h2>Cite</h2>
     <div class="draft"><b>Before it's final</b>The page asks search engines not to index it (the <code>robots</code> line in its head): delete that line when the page is final, then submit it in Google Search Console. A DOI can come later from a Zenodo archive of a release.</div>
     <div class="bib">

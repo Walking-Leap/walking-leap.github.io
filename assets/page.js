@@ -130,6 +130,61 @@
     vids.forEach(function (v) { io.observe(v); });
   }
 
+  /* ---------- the three videos at the top: a slot shows its file once it exists ---------- */
+  document.querySelectorAll('.slot[data-video]').forEach(function (slot) {
+    var v = document.createElement('video');
+    v.muted = true;
+    v.loop = true;
+    v.playsInline = true;
+    v.preload = 'metadata';
+    v.setAttribute('muted', '');
+    v.setAttribute('playsinline', '');
+    v.addEventListener('loadedmetadata', function () {
+      slot.classList.add('has-video');
+      if (still) { v.controls = true; return; }
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    });
+    v.addEventListener('error', function () { v.remove(); });
+    v.src = slot.getAttribute('data-video');
+    slot.querySelector('.frame').appendChild(v);
+  });
+
+  /* ---------- click anywhere: the hand answers with an emoji ---------- */
+  var HANDS = [
+    ['thumbs-up', '👍'], ['peace', '✌️'], ['point', '☝️'], ['rock', '🤘'], ['call-me', '🤙'],
+    ['vulcan', '🖖'], ['wave', '👋'], ['ok', '👌'], ['fist', '✊']
+  ];
+  HANDS.forEach(function (h) { var im = new Image(); im.src = 'media/emoji/' + h[0] + '.png'; });
+  var lastHand = -1;
+  var SKIP = 'a, button, input, textarea, select, summary, label, video, iframe, svg, .bslot, .tooltip, [role="button"]';
+  var deg = function (a, b) { return (a + Math.random() * (b - a)).toFixed(1) + 'deg'; };
+  document.addEventListener('click', function (e) {
+    if (e.button !== 0) return;
+    if (e.target.closest && e.target.closest(SKIP)) return;
+    if (window.getSelection && String(window.getSelection()).length > 0) return;
+    var k;
+    do { k = Math.floor(Math.random() * HANDS.length); } while (k === lastHand);
+    lastHand = k;
+    var pop = document.createElement('div');
+    pop.className = 'hand-pop';
+    pop.style.left = e.clientX + 'px';
+    pop.style.top = e.clientY + 'px';
+    pop.style.setProperty('--r0', deg(-30, -10));
+    pop.style.setProperty('--r1', deg(-4, 12));
+    pop.style.setProperty('--r2', deg(-10, 4));
+    var img = document.createElement('img');
+    img.src = 'media/emoji/' + HANDS[k][0] + '.png';
+    img.alt = '';
+    var emo = document.createElement('span');
+    emo.className = 'emo';
+    emo.textContent = HANDS[k][1];
+    pop.appendChild(img);
+    pop.appendChild(emo);
+    document.body.appendChild(pop);
+    setTimeout(function () { pop.remove(); }, 1250);
+  });
+
   /* ---------- copy the BibTeX ---------- */
   document.querySelectorAll('.bib button').forEach(function (b) {
     b.addEventListener('click', function () {
