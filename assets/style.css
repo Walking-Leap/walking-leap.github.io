@@ -337,3 +337,27 @@ footer { position: relative; z-index: 1; color: var(--ink-3); font-size: 13.5px;
   .hand-pop { animation: handFade 1s ease forwards; }
   .card, .tile, .step, .team-card, .btn, .pill { transition: none; }
 }
+
+/* ---------- corner ribbon ---------- */
+.ribbon-wrap { position: absolute; top: 0; right: 0; width: 190px; height: 190px; overflow: hidden; z-index: 30; pointer-events: none; }
+.ribbon {
+  position: absolute; top: 64px; right: -68px; width: 300px; transform: rotate(45deg); line-height: 20px;
+  text-align: center; padding: 7px 0; font-size: 12.5px; font-weight: 800; letter-spacing: 0.9px; text-transform: uppercase; color: #fff;
+  background: linear-gradient(100deg, #6d28d9, #db2777 25%, #0891b2 50%, #db2777 75%, #6d28d9);
+  background-size: 200% 100%;
+  border-top: 1px dashed rgba(255, 255, 255, 0.6); border-bottom: 1px dashed rgba(255, 255, 255, 0.6);
+  box-shadow: 0 6px 16px rgba(90, 30, 170, 0.35);
+  animation: ribbonSheen 9s linear infinite;
+}
+@keyframes ribbonSheen { 0% { background-position: 0% 0; } 100% { background-position: 200% 0; } }
+@media (max-width: 620px) {
+  .ribbon-wrap { width: 130px; height: 130px; }
+  .ribbon { top: 44px; right: -62px; width: 240px; font-size: 10px; letter-spacing: 0.6px; line-height: 16px; padding: 5px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .ribbon { animation: none; } }
+
+.draft-banner { padding-right: 190px; }
+@media (max-width: 620px) {
+  .draft-banner { padding: 8px 118px 8px 14px; text-align: left; }
+  header.top { padding-top: 64px; }
+}
