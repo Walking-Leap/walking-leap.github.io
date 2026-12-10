@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en" class="final">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- draft: keep search engines out until the page is final, then delete this line -->
+<meta name="robots" content="noindex">
+<title>PPO walker, RWM and RWM-U · Walking LEAP</title>
+<meta name="description" content="Walking LEAP, Mathias Desrochers's part: a LEAP Hand walks on its fingertips with PPO trained in simulation, then with PPO trained inside learned world models (RWM, RWM-U), tested on the real hand. A COMP 765 course project at McGill University.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Walking LEAP: PPO walker, RWM and RWM-U">
+<meta property="og:description" content="A LEAP Hand learns to walk on its fingertips: PPO, RWM and RWM-U, in simulation and on the real hand.">
+<meta property="og:image" content="https://walking-leap.github.io/media/hand-model.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../media/emoji/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/palette.css">
+
+</head>
+<body>
+
+<div class="ribbon-wrap"><div class="ribbon">🚧 Work in progress</div></div>
+
+<div id="holo" aria-hidden="true">
+  <div class="film"></div>
+  <img class="float" src="../media/emoji/peace.png" alt="" style="left: 3%; top: 16%; --rot: -12deg">
+  <img class="float" src="../media/emoji/rock.png" alt="" style="right: 4%; top: 34%; --rot: 10deg; animation-delay: -4s">
+  <img class="float" src="../media/emoji/thumbs-up.png" alt="" style="left: 5%; bottom: 9%; --rot: 8deg; animation-delay: -8s">
+  <img class="float" src="../media/emoji/vulcan.png" alt="" style="right: 6%; bottom: 5%; --rot: -6deg; animation-delay: -11s">
+</div>
+
+<div class="draft-banner">Draft: the yellow boxes are notes for Mathias and Brik. Add <code>?final</code> to the address to preview the page without them.</div>
+
+<header class="top compact wrap" id="top">
+  <div><span class="kicker">COMP 765 · McGill · Fall 2026</span></div>
+  <div><span class="title-row"><img src="../media/emoji/logo.png" alt="" width="92" height="92"><h1><a href="../">Walking LEAP</a></h1></span></div>
+  <p class="sub">PPO walker, RWM and RWM-U</p>
+  <div class="authors"><a href="https://github.com/MathiasDesrochers">Mathias Desrochers</a></div>
+  <div class="affil">McGill University · COMP 765, World Models for Robotic Decision Making and Control · course project</div>
+  <div class="buttons">
+    <a class="btn ghost" href="../">← Walking LEAP</a>
+    <a class="btn ghost" href="../supermimic/">SuperMimic and Classic RL →</a>
+  </div>
+  <div class="legend-tags">
+    <span><span class="tag t-sim">SIM</span> the training simulator</span>
+    <span><span class="tag t-twin">TWIN</span> our real control loop driving a simulated hand</span>
+    <span><span class="tag t-real">REAL</span> measured on the real hand</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="videos">
+    <div class="kicker">Videos</div>
+    <h2>Demos</h2>
+    <div class="vrow">
+      <div class="vrow-head"><span class="dot" style="background: var(--ppo)"></span><b>PPO</b><span>the baseline</span><a href="#ppo">how it works →</a></div>
+      <div class="vgrid">
+        <div class="slot" data-video="../media/videos/ppo-1.mp4">
+          <div class="frame"><div class="ph"><img src="../media/emoji/wave.png" alt=""><span>Video coming soon</span></div></div>
+          <div class="slot-cap"><b>Walking forward</b> <span class="tag t-real">REAL</span></div>
+        </div>
+        <div class="slot" data-video="../media/videos/ppo-2.mp4">
+          <div class="frame"><div class="ph"><img src="../media/emoji/call-me.png" alt=""><span>Video coming soon</span></div></div>
+          <div class="slot-cap"><b>Turning</b> <span class="tag t-real">REAL</span></div>
+        </div>
+        <div class="slot" data-video="../media/videos/ppo-3.mp4">
+          <div class="frame"><div class="ph"><img src="../media/emoji/thumbs-up.png" alt=""><span>Video coming soon</span></div></div>
+          <div class="slot-cap"><b>Joystick steering</b> <span class="tag t-real">REAL</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="vrow">
+      <div class="vrow-head"><span class="dot" style="background: var(--rwmu)"></span><b>RWM-U</b><span>world model + real data</span><a href="#rwmu">how it works →</a></div>
+      <div class="vgrid">
+        <div class="slot" data-video="../media/videos/rwmu-1.mp4">
+          <div class="frame"><div class="ph"><img src="../media/emoji/ok.png" alt=""><span>Video coming soon</span></div></div>
+          <div class="slot-cap"><b>Walking forward</b> <span class="tag t-real">REAL</span></div>
+        </div>
+        <div class="slot" data-video="../media/videos/rwmu-2.mp4">
+          <div class="frame"><div class="ph"><img src="../media/emoji/point.png" alt=""><span>Video coming soon</span></div></div>
+          <div class="slot-cap"><b>Turning</b> <span class="tag t-real">REAL</span></div>
+        </div>
+        <div class="slot" data-video="../media/videos/rwmu-3.mp4">
+          <div class="frame"><div class="ph"><img src="../media/emoji/fist.png" alt=""><span>Video coming soon</span></div></div>
+          <div class="slot-cap"><b>Side by side with PPO</b> <span class="tag t-real">REAL</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="draft"><b>Videos</b>Put the clips in <code>media/videos/</code> as <code>ppo-1.mp4</code> to <code>ppo-3.mp4</code>, <code>supermimic-1.mp4</code> to <code>-3</code>, <code>rwmu-1.mp4</code> to <code>-3</code> (left to right): each slot shows its video by itself once the file is there. The titles are placeholders, rename them as you like. Short (10-20 s), no sound, nothing else from the lab in the frame.</div>
+  </section>
+
+  <section id="tldr" class="pending">
+    <h2>In short</h2>
+    <div class="draft"><b>Your words, 3 to 5 sentences</b>Facts to draw from:
+      <ul>
+        <li>A LEAP Hand V1, palm down, walks on its fingertips; one policy at 50 Hz drives its 16 joints from its encoders and an IMU on its back.</li>
+        <li>PPO in simulation gives a walker that goes forward and steers. On the real hand it walks and turns both ways (63-98% of the asked turn rate), 1 fall in 6 min. <span class="tag t-real">REAL</span></li>
+        <li>SuperMimic on the hand (Brik): the method carries over. Same task, reward, network and 4 H100-hours as PPO from scratch: both end at a score of 0.88, PPO gets to 0.75 in 1.1 h and SuperMimic in 2.2 h; SuperMimic uses 5× fewer simulator steps. One seed each. <span class="tag t-sim">SIM</span></li>
+        <li>RWM: one world model predicts the walk well (2 mm off after 1 s), but PPO trained inside it exploits it: 32-72% of hands fall in the simulator. <span class="tag t-sim">SIM</span></li>
+        <li>RWM-U: 6 min of real data halve the model's error on the real hand; with an ensemble and its penalty, PPO inside the models stays near the baseline (3.1% falls against 18.9% without) but doesn't beat it. On the hand it rocks less sideways than PPO and turns right less (different sessions).</li>
+        <li>Framing: a course project. No "first" or "novel".</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="robot">
+    <div class="kicker">Hardware</div>
+    <h2><span class="bar" style="background: var(--ink)"></span>The robot</h2>
+    <div class="grid2">
+      <figure>
+        <img class="light" src="../media/hand-model.jpg" alt="The LEAP Hand palm down in the simulator, four views, with an IMU holder on its back" loading="lazy">
+        <figcaption><span class="tag t-sim">SIM</span> The hand as built, in the simulator: the IMU and its holder on the back (blue).</figcaption>
+      </figure>
+      <table class="kv">
+        <tr><td>Hand</td><td>LEAP Hand V1 [8], palm down: four digits of four joints, 16 Dynamixel servos (XC330-M288-T)</td></tr>
+        <tr><td>Feet</td><td>the fingertips, with grip tape; the thumb drags</td></tr>
+        <tr><td>Sensing</td><td>the 16 joint encoders and one IMU (TM171) on the back of the hand<span class="why">no camera, no touch sensing</span></td></tr>
+        <tr><td>Control</td><td>one policy at 50 Hz sends 16 joint position targets; each motor's current is capped at 450 mA</td></tr>
+        <tr><td>Tether</td><td>USB to the motors and to the IMU, and a power cable; the policy runs on a computer beside the table</td></tr>
+      </table>
+    </div>
+    <div class="draft"><b>Photo</b>A photo of the real hand on the table, nothing else from the lab in the frame.</div>
+  </section>
+
+  <section id="ppo">
+    <div class="kicker">Baseline</div>
+    <h2><span class="bar" style="background: var(--ppo)"></span>PPO in simulation: the walker</h2>
+    <p class="lede">The baseline, and the data source for the world models: a walker that goes forward and steers, trained with PPO [7] in mjlab [10] on MuJoCo Warp [9].</p>
+    <div class="grid2">
+      <figure>
+        <video width="480" height="338" src="../media/ppo-fast-twin.mp4" poster="../media/ppo-fast-twin.jpg" muted loop playsinline preload="none" data-auto></video>
+        <figcaption><span class="tag t-twin">TWIN</span> The fast walker, asked 65 mm/s straight.</figcaption>
+      </figure>
+      <figure>
+        <video width="480" height="338" src="../media/ppo-medium-twin.mp4" poster="../media/ppo-medium-twin.jpg" muted loop playsinline preload="none" data-auto></video>
+        <figcaption><span class="tag t-twin">TWIN</span> The medium walker, asked 35 mm/s straight. Three fingers step on a gait clock; the thumb drags.</figcaption>
+      </figure>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h3>Setup</h3>
+        <table class="kv">
+          <tr><td>Simulator</td><td>mjlab on MuJoCo Warp, <b>4,096 hands</b> in parallel, policy at <b>50 Hz</b><span class="why">50 Hz is the real hand's loop</span></td></tr>
+          <tr><td>Observations</td><td><b>54</b> sensed (IMU 6, joints 16, joint speeds 16, last action 16), command 3, gait clock 2, over the last <b>5 steps</b> (295 numbers)<span class="why">only what the real hand can sense; the history shows speed and slip</span></td></tr>
+          <tr><td>Actions</td><td><b>16 joint position targets</b><span class="why">what the real servos take</span></td></tr>
+          <tr><td>Commands</td><td>forward speed in a band (slow 10-20, medium 25-45, fast 50-80 mm/s), fixed for an episode; turn rate up to ±8.6°/s, changed every 4-6 s</td></tr>
+          <tr><td>Reward</td><td>follow the command (forward speed and turn rate); progress paid only with real steps; hold the heading; costs on motor current<span class="why">paid for speed alone, it skated, or ran 5× too fast</span></td></tr>
+          <tr><td>Gait</td><td>a crawl clip on a gait clock, imitated while following the command</td></tr>
+          <tr><td>Randomized</td><td>grip per tip, motor strength, 20 ms lag, pushes, cable pull, a steady twist, IMU tilt and bias<span class="why">so it survives the real hand's differences</span></td></tr>
+        </table>
+      </div>
+      <div>
+        <h3>Hyperparameters</h3>
+        <table class="kv">
+          <tr><td>Learning rate</td><td><b>1e-3</b>, adaptive (target KL 0.01)</td></tr>
+          <tr><td>γ / GAE λ / clip</td><td><b>0.99 / 0.95 / 0.2</b></td></tr>
+          <tr><td>Entropy coefficient</td><td><b>0.01</b><span class="why">twice the default: the exploration noise had collapsed</span></td></tr>
+          <tr><td>Rollout</td><td>24 steps × 4,096 hands per iteration (98k samples); 5 epochs × 4 minibatches</td></tr>
+          <tr><td>Networks</td><td>actor and critic, MLP 256-128-64, ELU</td></tr>
+          <tr><td>Length</td><td><b>about 7,000 iterations</b> (4,000 for the medium walker, then 3,000 fine-tuning it to fast), about 690 M steps</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <h3>Results: the fast walker</h3>
+    <div class="scroll-x">
+      <table class="data">
+        <tr><th></th><th><span class="tag t-sim">SIM</span></th><th><span class="tag t-twin">TWIN</span></th><th><span class="tag t-real">REAL</span> table A</th><th><span class="tag t-real">REAL</span> table B</th></tr>
+        <tr><td>Speed</td><td>60.6 of 65 mm/s asked</td><td>–</td><td>not measured (no camera)</td><td>not measured</td></tr>
+        <tr><td>Full left turn, share of the ask</td><td>–</td><td>92%</td><td>98%</td><td>80%</td></tr>
+        <tr><td>Full right turn, share of the ask</td><td>–</td><td>98%</td><td>77%</td><td>63%</td></tr>
+        <tr><td>Falls</td><td>0.6% of 512 hands in a 15 s walk</td><td>none; 13 of 13 stress tests passed</td><td>1 (full left at 80 mm/s)</td><td>0</td></tr>
+      </table>
+    </div>
+    <p class="note">Twin and real: asked 80 mm/s, the joystick held at its edges (straight, full left, full right). Real: 37 recordings on two tables, 6 min of walking; table B is more slippery.</p>
+
+    <h3>Animations: motion imitation</h3>
+    <figure>
+      <video width="720" height="540" src="../media/imitation-animations.mp4" poster="../media/imitation-animations.jpg" muted loop playsinline preload="none" data-auto></video>
+      <figcaption><span class="tag t-sim">SIM</span> One policy plays four clips: a bow, a crawl, a dead-hand crawl and a happy crawl. DeepMimic-style tracking [6] with BeyondMimic's reward [5], as built into mjlab.</figcaption>
+    </figure>
+  </section>
+
+  <section id="world-models">
+    <div class="kicker">The idea</div>
+    <h2>Learning inside a world model</h2>
+    <p class="lede">A world model here is a network that predicts the hand's next state from its recent states and actions. Two ways to train a policy with one:</p>
+    <div class="scroll-x">
+      <table class="data">
+        <tr><th></th><th><i class="dot-key" style="background: var(--sm)"></i>SuperMimic [4] (Brik)</th><th><i class="dot-key" style="background: var(--rwm)"></i>RWM [2] and RWM-U [3] (Mathias)</th></tr>
+        <tr><td>The model</td><td>an MLP; fit on 8-step windows of the policy's own simulator data, while the policy trains</td><td>a GRU reading the last 32 steps; trained 8 steps ahead on its own predictions. RWM-U: an ensemble of 5</td></tr>
+        <tr><td>How the policy learns</td><td>the return of 32 imagined steps is backpropagated through the frozen model into the policy; a critic covers what lies beyond</td><td>PPO on imagined rollouts. RWM-U: the reward minus λ × the ensemble's disagreement</td></tr>
+        <tr><td>Data</td><td>the simulator, collected as the policy trains</td><td>recorded beforehand: the simulator; RWM-U adds 6 min of the real hand</td></tr>
+        <tr><td>Task here</td><td>keyboard velocity: forward, back, sideways, turns</td><td>the fast forward walker: speed and turn rate</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="rwm">
+    <div class="kicker">World model · Mathias</div>
+    <h2><span class="bar" style="background: var(--rwm)"></span>RWM: PPO inside one world model</h2>
+    <p class="lede">After Li, Krause and Hutter [2]: learn a neural copy of the simulator from recorded data, train PPO only in its imagined rollouts, then judge the policy in the real simulator.</p>
+    <div class="steps">
+      <div class="step"><b>1 · Record</b>walkers, with and without noise, run in the simulator: state and action at 50 Hz</div>
+      <div class="step"><b>2 · Learn</b>a GRU reads 32 steps of state and action and predicts the next state</div>
+      <div class="step"><b>3 · Imagine</b>PPO trains inside the model, its rewards computed from the predicted states</div>
+      <div class="step"><b>4 · Judge</b>in the simulator, never inside the model</div>
+    </div>
+    <p class="note">The state: the 38 numbers the hand senses (IMU 6, joints 16, joint speeds 16), plus the palm's velocity (3) and height (1), which only the simulator knows. The 16 actions are the model's input.</p>
+
+    <h3>The medium walker inside one model</h3>
+    <ul>
+      <li><b>The model predicts the walk well.</b> Fed the policy's own actions, on hands it never saw, it is off by 2 mm of the 34 walked and 0.3° of tilt after 1 s. <span class="tag t-sim">SIM</span></li>
+      <li><b>PPO exploits it.</b> Perfect inside the model, but in the simulator a third to three quarters of the hands fall. Where the new policy goes, the model is 6-16× worse and too optimistic (it says 31 mm/s where the hand does 21). Its 5 heads share one network, so they agree even when wrong. <span class="tag t-sim">SIM</span></li>
+    </ul>
+    <div class="grid2">
+      <div class="chart">
+        <div class="ct">Hands fallen in a 15 s walk <span class="tag t-sim">SIM</span></div>
+        <div class="cs">The medium walker (35 mm/s), 1,000 iterations inside the model. One seed each.</div>
+        <div id="ch-rwm-falls"></div>
+      </div>
+      <figure>
+        <video width="1280" height="480" src="../media/rwm-vs-ppo.mp4" poster="../media/rwm-vs-ppo.jpg" muted loop playsinline preload="none" data-auto></video>
+        <figcaption><span class="tag t-sim">SIM</span> Left: PPO trained in the simulator keeps walking. Right: PPO trained in the world model rolls over in a turn.</figcaption>
+      </figure>
+    </div>
+
+    <h3>First test: a standing hand, kicked</h3>
+    <div class="grid2">
+      <figure>
+        <video width="960" height="754" src="../media/rwm-kicks.mp4" poster="../media/rwm-kicks.jpg" muted loop playsinline preload="none" data-auto></video>
+        <figcaption><span class="tag t-sim">SIM</span> The same kick for four hands: doing nothing, PPO, PPO trained in the world model, and after three rounds of RWM's loop (the policy's own data back into the model).</figcaption>
+      </figure>
+      <div class="chart">
+        <div class="ct">Hands fallen after a 0.5 m/s kick <span class="tag t-sim">SIM</span></div>
+        <div class="cs">The world model under-predicts how far a kick throws the hand, so PPO inside it never learns to fight one.</div>
+        <div id="ch-rwm-kicks"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rwmu">
+    <div class="kicker">World model + real data</div>
+    <h2><span class="bar" style="background: var(--rwmu)"></span>RWM-U: real data and uncertainty</h2>
+    <p class="lede">After Li, Krause and Hutter [3]. The same pipeline on the fast walker (asked 65 mm/s), with three changes:</p>
+    <div class="grid3">
+      <div class="card"><h4>Real data</h4><p>Each training batch is 80% simulator, 20% real hand: the paper's mix.</p></div>
+      <div class="card"><h4>A true ensemble</h4><p>5 world models trained apart (seeds 0-4), instead of 5 heads on one network.</p></div>
+      <div class="card"><h4>A penalty</h4><p>PPO's reward minus λ × the 5 models' disagreement: stay where they agree.</p></div>
+    </div>
+
+    <h3>The real data</h3>
+    <div class="tiles">
+      <div class="tile"><div class="big">37</div><div class="small">recordings on the real hand, on two tables</div></div>
+      <div class="tile"><div class="big">6 min</div><div class="small">of walking at 80 mm/s, the joystick at its edges</div></div>
+      <div class="tile"><div class="big">23,245</div><div class="small">real transitions at 50 Hz</div></div>
+      <div class="tile"><div class="big">1</div><div class="small">real fall (full left turn at 80 mm/s)</div></div>
+      <div class="tile"><div class="big">1.84 M</div><div class="small">simulator transitions</div></div>
+      <div class="tile"><div class="big">~1/9</div><div class="small">of the real data in the RWM-U paper</div></div>
+    </div>
+    <p class="note">The hand gives 38 of the 42 state numbers and the action; the palm's velocity and height, which it can't measure, are masked out of the loss. 28 recordings train, 9 are held out.</p>
+
+    <h3>Real data halves the model's error on the real hand</h3>
+    <div class="grid2">
+      <div class="chart">
+        <div class="ct">World model's tilt error, 1 s ahead, on held-out real walks <span class="tag t-real">REAL</span></div>
+        <div class="cs">Also with real data: joint error 2.5× lower, angular velocity 0.60 → 0.41 rad/s; no worse in simulation.</div>
+        <div id="ch-u-tilt"></div>
+      </div>
+      <div>
+        <div class="tiles">
+          <div class="tile"><div class="big">×4.2</div><div class="small">the ensemble's spread, where its error rises ×5.7 (one model's 5 heads: ×2.7) <span class="tag t-sim">SIM</span></div></div>
+          <div class="tile"><div class="big">10° vs 0.9°</div><div class="small">tilt error where the 5 models disagree most, and where they agree most (fifths of the windows)</div></div>
+        </div>
+        <p class="note"><b>Still open:</b> no model predicts a tip-over. At the real fall every model said 6-9° of tilt; the hand reached 72°.</p>
+      </div>
+    </div>
+
+    <h3>PPO inside the ensemble</h3>
+    <div class="grid2">
+      <div class="chart">
+        <div class="ct">Hands fallen in a 15 s walk, after 548 iterations <span class="tag t-sim">SIM</span></div>
+        <div class="cs">One seed each. λ = 100 also passes the twin's 11 stress tests; it walks 55.7 of 65 mm/s (PPO 60.6).</div>
+        <div id="ch-u-lambda"></div>
+      </div>
+      <details class="block" open>
+        <summary>Hyperparameters</summary>
+        <table class="kv">
+          <tr><td>World model</td><td>GRU <b>2 × 256</b>, 32-step history (0.64 s), trained <b>8 steps</b> ahead on its own predictions; lr 1e-3, 20k steps</td></tr>
+          <tr><td>Ensemble</td><td><b>5 models</b> trained apart, 40-65 min each</td></tr>
+          <tr><td>Data mix</td><td><b>80% simulator / 20% real</b> per batch<span class="why">the paper's best: with more real data it did worse, real logs have no falls</span></td></tr>
+          <tr><td>PPO inside</td><td><b>4,096</b> imagined hands, 3 s rollouts, one ensemble member each; starts from PPO's walker; lr 5e-4<span class="why">short rollouts: the model's errors grow with time</span></td></tr>
+          <tr><td>Penalty λ</td><td><b>0, 10, 30, 100</b></td></tr>
+        </table>
+      </details>
+    </div>
+
+    <h3>On the real hand</h3>
+    <div class="draft"><b>A fair comparison</b>Fast PPO right after RWM-U, on the same table, with Record on. Until then the bars below compare different sessions.</div>
+    <div class="legend" style="margin-top: 10px"><span><span class="sw" style="background: var(--ppo)"></span>PPO, the fast walker</span><span><span class="sw" style="background: var(--rwmu)"></span>RWM-U, λ = 100</span></div>
+    <div class="grid3">
+      <div class="chart">
+        <div class="ct">Sideways rocking, walking straight <span class="tag t-real">REAL</span></div>
+        <div class="cs">Roll rate at 3-10 Hz. Lower is steadier.</div>
+        <div id="ch-real-roll"></div>
+      </div>
+      <div class="chart">
+        <div class="ct">Tilt while walking <span class="tag t-real">REAL</span></div>
+        <div class="cs">95th percentile. Lower is steadier.</div>
+        <div id="ch-real-tilt"></div>
+      </div>
+      <div class="chart">
+        <div class="ct">Full right turn <span class="tag t-real">REAL</span></div>
+        <div class="cs">Share of the asked turn rate.</div>
+        <div id="ch-real-turn"></div>
+      </div>
+    </div>
+    <p class="note">At 80 mm/s asked. Not the same session: PPO's 37 recordings on two tables (6 min of walking), RWM-U's 4 recordings later (34 s of walking, table not noted). RWM-U also veers left 2°/s when asked to go straight. On the twin, RWM-U tilts less too (95th percentile 4.8° against 6.6°), so the steadier walk comes from the policy, not the session.</p>
+    <figure>
+      <img class="light" src="../media/real-vs-twin.png" alt="Gyro spectra, tilt histograms and turn got against turn asked, for PPO on two real tables, RWM-U on the real hand, and both on the twin" loading="lazy">
+      <figcaption><span class="tag t-real">REAL</span> and <span class="tag t-twin">TWIN</span> The gyro's spectrum while walking (3-10 Hz shaded), the tilt, and each walk's turn against its ask.</figcaption>
+    </figure>
+
+    <h3>The four fast walkers side by side</h3>
+    <p class="note"><span class="tag t-sim">SIM</span> speed (asked 65 mm/s) and falls in a 15 s walk, 512 hands. <span class="tag t-twin">TWIN</span> stress tests: the real loop on a simulated hand with a soft servo, a steady twist and other variants.</p>
+    <div class="scroll-x">
+      <table class="data">
+        <tr><th>Walker</th><th>Trained in</th><th class="n">Speed, mm/s</th><th class="n">Falls</th><th>Twin stress tests</th></tr>
+        <tr><td><i class="dot-key" style="background: var(--ppo)"></i>PPO</td><td>the simulator</td><td class="n">60.6</td><td class="n">0.6%</td><td>13 of 13</td></tr>
+        <tr class="hl"><td><i class="dot-key" style="background: var(--rwmu)"></i>RWM-U, λ = 100</td><td>5 world models, simulator + real data</td><td class="n">55.7</td><td class="n">3.1%</td><td>11 of 11</td></tr>
+        <tr><td><i class="dot-key" style="background: var(--rwm)"></i>RWM</td><td>1 world model, simulator data</td><td class="n">50.2</td><td class="n">3.5%</td><td>10 of 11; a finger near its current limit 17% of the time</td></tr>
+        <tr><td><i class="dot-key" style="background: var(--rwm)"></i>RWM, same data as RWM-U</td><td>1 world model, simulator + real data</td><td class="n">63.6</td><td class="n">3.7%</td><td>11 of 12; the right turn is lost</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="sim-vs-real">
+    <div class="kicker">Reality check</div>
+    <h2>The simulator against the real hand</h2>
+    <ul>
+      <li>The real hand rocks about <b>10×</b> more in yaw at 3-10 Hz than the twin, and its tilt spreads about twice as wide. <span class="tag t-real">REAL</span> <span class="tag t-twin">TWIN</span></li>
+      <li>The middle finger's knuckle runs over 400 mA for 5-7% of a walk; on the twin, never.</li>
+      <li>Turns reach 63-98% of the asked rate depending on the table; on the twin, 92-98%.</li>
+    </ul>
+  </section>
+
+  <section id="fails">
+    <div class="kicker">Bloopers</div>
+    <h2>What didn't work</h2>
+    <div class="grid3">
+      <figure>
+        <video width="640" height="480" src="../media/fail-hopping.mp4" poster="../media/fail-hopping.jpg" muted loop playsinline preload="none" data-auto></video>
+        <figcaption><span class="tag t-sim">SIM</span> A walker from rewards only. It passed our twin checks, but it hops: the middle finger held up, the other three jumping together about once a second.</figcaption>
+      </figure>
+      <figure>
+        <video width="1280" height="480" src="../media/fail-open-loop.mp4" poster="../media/fail-open-loop.jpg" muted loop playsinline preload="none" data-auto></video>
+        <figcaption><span class="tag t-sim">SIM</span> A crawl planned from statics, every digit lifting in turn, played without feedback: it falls at the second weight shift.</figcaption>
+      </figure>
+      <figure>
+        <video width="480" height="320" src="../media/lying-crawl-twin.mp4" poster="../media/lying-crawl-twin.jpg" muted loop playsinline preload="none" data-auto></video>
+        <figcaption><span class="tag t-twin">TWIN</span> Lying down, joystick style: it backs up and turns both ways, but never learned to go forward (0.6 of 6 mm/s).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="thanks" class="pending">
+    <div class="kicker">Thanks</div>
+    <h2>Acknowledgements</h2>
+    <div class="draft"><b>Your words, 2 or 3 lines</b>Facts to draw from:
+      <ul>
+        <li>Inspired by Fingers as Legs [1] (Soft Robotics Lab, ETH Zurich): an off-the-shelf five-finger hand walking on its fingers. Ours has one finger fewer.</li>
+        <li>Our first joystick walkers used their footprint reward.</li>
+        <li>Their paper compares their hand to Thing from The Addams Family: a nod in words is fine; no Thing pictures, no ETH logo, and no side-by-side of numbers (different hands, different tasks).</li>
+        <li>Also: Pollen Robotics' Microduck [11] (the idea of a small robot with tricks as swappable policies); the LEAP Hand [8]; mjlab [10]; Brik's SuperMimic port follows the paper and the structure of its reference code (Apache-2.0).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="refs">
+    <div class="kicker">Reading list</div>
+    <h2>References</h2>
+    <ol class="refs">
+      <li>A. Kazemipour, H. Zheng, R. Katzschmann. Fingers as Legs: Learning Self-Supported Locomotion and Manipulation with an Anthropomorphic Hand. arXiv:2609.17172, 2026. <a href="https://arxiv.org/abs/2609.17172">arXiv</a> · <a href="https://srl-ethz.github.io/website-fingers-as-legs/">project page</a></li>
+      <li>C. Li, A. Krause, M. Hutter. Robotic World Model: A Neural Network Simulator for Robust Policy Optimization in Robotics. arXiv:2501.10100. <a href="https://arxiv.org/abs/2501.10100">arXiv</a></li>
+      <li>C. Li, A. Krause, M. Hutter. Uncertainty-Aware Robotic World Model Makes Offline Model-Based Reinforcement Learning Work on Real Robots. arXiv:2504.16680. <a href="https://arxiv.org/abs/2504.16680">arXiv</a></li>
+      <li>Q. Liao, Y. Shao, J. Long, K. Zakka, R. Horowitz, P. Abbeel, K. Sreenath. SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model. arXiv:2610.28480, 2026. <a href="https://arxiv.org/abs/2610.28480">arXiv</a> · <a href="https://supermimic.github.io">project page</a></li>
+      <li>Q. Liao, T. E. Truong, X. Huang, Y. Gao, G. Tevet, K. Sreenath, C. K. Liu. BeyondMimic: From Motion Tracking to Versatile Humanoid Control via Guided Diffusion. Science Robotics 11(117):eadx8924, 2026.</li>
+      <li>X. B. Peng, P. Abbeel, S. Levine, M. van de Panne. DeepMimic: Example-Guided Deep Reinforcement Learning of Physics-Based Character Skills. ACM Transactions on Graphics 37(4):143, 2018.</li>
+      <li>J. Schulman, F. Wolski, P. Dhariwal, A. Radford, O. Klimov. Proximal Policy Optimization Algorithms. arXiv:1707.06347, 2017.</li>
+      <li>K. Shaw, A. Agarwal, D. Pathak. LEAP Hand: Low-Cost, Efficient, and Anthropomorphic Hand for Robot Learning. Robotics: Science and Systems (RSS), 2023. <a href="https://v1.leaphand.com/">site</a></li>
+      <li>E. Todorov, T. Erez, Y. Tassa. MuJoCo: A Physics Engine for Model-Based Control. IROS, 2012. MuJoCo Warp: Google DeepMind and NVIDIA, 2025.</li>
+      <li>mjlab. <a href="https://github.com/mujocolab/mjlab">github.com/mujocolab/mjlab</a></li>
+      <li>Pollen Robotics and Hugging Face. Microduck. <a href="https://pollen-robotics.com/microduck/">pollen-robotics.com/microduck</a></li>
+    </ol>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap"><a href="../">Walking LEAP</a> · This project is part of COMP 765, World Models for Robotic Decision Making and Control, taught at McGill University in Fall 2026.</div>
+</footer>
+
+<script src="../assets/charts.js"></script>
+<script src="../assets/page.js"></script>
+</body>
+</html>

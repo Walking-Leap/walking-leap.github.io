@@ -1,0 +1,85 @@
+/* Colours and typeface only. Loaded last on every page: the layout, the cards, the
+   floating hands and the click effect stay as they are. One light palette for everyone
+   (warm paper background, near-black ink), also when the system asks for dark, so the
+   page reads the same everywhere. Type: Space Grotesk. */
+:root {
+  color-scheme: light;
+  --bg: #fffef6;
+  --glass: rgba(255, 255, 255, 0.55);
+  --glass-strong: rgba(255, 255, 255, 0.82);
+  --glass-line: rgba(43, 43, 43, 0.14);
+  --glass-shadow: 0 8px 26px rgba(43, 43, 43, 0.06);
+  --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --line: rgba(43, 43, 43, 0.15);
+  --grid: rgba(43, 43, 43, 0.08);
+  --ink: #2b2b2b;
+  --ink-2: #4d4c48;
+  --ink-3: #75736c;
+  --accent: #2b2b2b;
+  --accent-2: #2b2b2b;
+  --accent-3: #2b2b2b;
+  --link: #2b2b2b;
+  --link-hover: #000000;
+  --ppo: #2a78d6;
+  --rwm: #eb6834;
+  --rwmu: #1baf7a;
+  --sm: #d98600;
+  --neutral: #a9a8a2;
+  --tag-sim-bg: #eeede4; --tag-sim-fg: #3a3a36;
+  --tag-twin-bg: #e3e6ea; --tag-twin-fg: #33404f;
+  --tag-real-bg: #2b2b2b; --tag-real-fg: #fffef6;
+  --draft-bg: rgba(255, 247, 214, 0.92); --draft-line: #e2cf73; --draft-ink: #6b5a00;
+  --tip-bg: #ffffff;
+  --shadow: 0 6px 24px rgba(43, 43, 43, 0.14);
+  --holo-opacity: 1;
+  --accent-soft: rgba(43, 43, 43, 0.05);
+  --accent-line: rgba(43, 43, 43, 0.55);
+}
+body { font-family: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+code, pre { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+
+/* background: plain paper in place of the holographic film */
+#holo .film { background: #fffef6; animation: none; }
+#holo .float { mix-blend-mode: multiply; opacity: 0.08; filter: none; }
+
+/* title, buttons, ribbon */
+header.top h1 { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--ink); }
+.kicker::before, .kicker::after { background: var(--ink-3); }
+.btn, .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); box-shadow: none; }
+.btn:hover, .btn.ghost:hover { background: var(--ink); color: var(--bg); box-shadow: none; }
+.ribbon { background: var(--ink); color: var(--bg); box-shadow: none; animation: none; }
+
+/* every purple tint becomes ink */
+.card:hover, .tile:hover, .step:hover, .team-card:hover, a.entry-card:hover, a.entry-card:focus-visible {
+  border-color: var(--accent-line); box-shadow: 0 12px 28px rgba(43, 43, 43, 0.10), var(--glass-inset);
+}
+nav.toc a.lnk:hover { background: var(--accent-soft); color: var(--ink); }
+.entry-open { color: var(--ink); background: transparent; border: 1px solid var(--ink); }
+a.entry-card:hover .entry-open, a.entry-card:focus-visible .entry-open { background: var(--ink); color: var(--bg); }
+.pill { color: var(--ink); background: transparent; border: 1px solid var(--line); }
+.pill:hover { color: var(--ink); background: var(--accent-soft); }
+.ph { background: #eceadf; }
+.ph img { filter: drop-shadow(0 8px 16px rgba(43, 43, 43, 0.15)); }
+.ph span { color: var(--ink-3); }
+.team-card .avatar { background: #f1efe4; box-shadow: inset 0 0 0 1px var(--line); }
+.hand-pop img { filter: drop-shadow(0 8px 12px rgba(43, 43, 43, 0.25)); }
+
+/* square buttons with a slight corner, in place of pills */
+.btn, .btn.ghost, .entry-open, .pill, nav.toc a.lnk, .bib button { border-radius: 5px; }
+
+/* the rules style.css and brik.css switch on for a dark system: back to the light ones */
+@media (prefers-color-scheme: dark) {
+  #holo .film { background: #fffef6; }
+  #holo .float { mix-blend-mode: multiply; opacity: 0.08; filter: none; }
+  nav.toc .brand img, .title-row img, .team-card .avatar img, .entry-hand { filter: none; }
+  header.top h1 { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--ink); }
+  .team-card .avatar { background: #f1efe4; }
+  .hand-pop img { filter: drop-shadow(0 8px 12px rgba(43, 43, 43, 0.25)); }
+  .verdict.no { background: #f6dede; color: #8c1d1d; }
+  .verdict.part { background: #fbeccb; color: #7a5200; }
+  .verdict.yes { background: #d9f1e4; color: #14613f; }
+}
+
+/* landing cards: one thin ink line on top instead of the coloured stripe */
+a.entry-card::before, a.entry-brik::before, a.entry-mathias::before,
+main.landing a.entry-card::before, main.landing a.entry-mathias::before { background: var(--ink); height: 2px; }

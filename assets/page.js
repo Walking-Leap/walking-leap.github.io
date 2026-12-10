@@ -5,6 +5,22 @@
 
   var C = window.WLCharts;
   var $ = function (id) { return document.getElementById(id); };
+  /* This file serves the landing page and the subpages (rwm/, supermimic/). A chart is drawn only
+     if its container is on the page (and charts.js is loaded); otherwise it is skipped silently. */
+  function draw(kind, id, spec) {
+    var el = $(id);
+    if (!el || !C || typeof C[kind] !== 'function') return false;
+    C[kind](el, spec);
+    return true;
+  }
+  var bar = function (id, spec) { return draw('barChart', id, spec); };
+  var line = function (id, spec) { return draw('lineChart', id, spec); };
+  /* The site's root, from this script's own address, so media paths work from any folder depth. */
+  var ROOT = (function () {
+    var me = document.currentScript;
+    var m = me && me.src ? /^(.*\/)assets\/page\.js(?:[?#].*)?$/.exec(me.src) : null;
+    return m ? m[1] : '';
+  })();
   var PPO = { key: 'ppo', label: 'PPO', color: 'var(--ppo)' };
   var RWM = { key: 'rwm', label: 'RWM', color: 'var(--rwm)' };
   var RWMU = { key: 'rwmu', label: 'RWM-U', color: 'var(--rwmu)' };
@@ -12,12 +28,14 @@
   var plain = function (v) { return String(v); };
 
   /* ---------- SuperMimic on the hand (Brik): his evaluation at iteration 20,000 ---------- */
-  var R = window.BRIK_RUN, F = R.final;
+  /* Needs data-brik-run.js loaded before this file; without it (or without its fields) the block is skipped. */
+  var R = window.BRIK_RUN, F = R && R.final;
+  if (R && F) {
   var SM = { key: 'sm', label: 'SuperMimic-style (world model)', color: 'var(--sm)' };
   var ST = { key: 'ppo', label: 'PPO teachers → student', color: 'var(--ppo)' };
   var mm = function (v) { return v.toFixed(1); };
   var dg = function (v) { return v.toFixed(1); };
-  C.barChart($('ch-sm-speed'), {
+  bar('ch-sm-speed', {
     series: [SM, ST], tableHead: 'Key held',
     rows: [
       { label: 'Forward (W)', bars: [{ s: 'sm', v: Math.abs(F.forward_mm_s) }, { s: 'ppo', v: 31.2 }] },
@@ -27,7 +45,7 @@
     ],
     max: 40, ticks: [0, 10, 20, 30, 40], fmt: mm, tickFmt: plain, unit: 'mm/s', tipUnit: 'mm/s', lab: '96px'
   });
-  C.barChart($('ch-sm-turn'), {
+  bar('ch-sm-turn', {
     series: [SM, ST], tableHead: 'Key held',
     rows: [
       { label: 'Turn left (Q)', bars: [{ s: 'sm', v: Math.abs(F.turn_left_deg_s) }, { s: 'ppo', v: 5.5 }] },
@@ -37,14 +55,14 @@
   });
   var kfmt = function (v) { return v === 0 ? '0' : (v / 1000) + 'k'; };
   var ifmt = function (v) { return v.toLocaleString('en-US'); };
-  C.lineChart($('ch-sm-fwd'), {
+  line('ch-sm-fwd', {
     series: [{ label: 'Forward speed', color: 'var(--sm)', data: R.forward }],
     xMin: 0, xMax: 20000, xTicks: [0, 5000, 10000, 15000, 20000], xFmt: ifmt, xTickFmt: kfmt, xLabel: 'Iteration ',
     yMin: 0, yMax: 40, yTicks: [0, 10, 20, 30, 40], yFmt: function (v) { return v.toFixed(1); }, yTickFmt: plain,
     unit: 'mm/s', ref: { y: 31.2, label: 'PPO student: 31.2' }, tableHead: 'Iteration',
     aria: 'Forward speed with W held, during training, from 1.7 mm/s at iteration 1,000 to 26.0 at 20,000'
   });
-  C.lineChart($('ch-sm-wm'), {
+  line('ch-sm-wm', {
     series: [{ label: 'World-model loss', color: 'var(--sm)', data: R.loss }],
     xMin: 0, xMax: 20000, xTicks: [0, 5000, 10000, 15000, 20000], xFmt: ifmt, xTickFmt: kfmt, xLabel: 'Iteration ',
     yMin: 0, yMax: 0.25, yTicks: [0, 0.1, 0.2], yFmt: function (v) { return v.toFixed(3); },
@@ -52,9 +70,10 @@
     tableEvery: 20, tableHead: 'Iteration',
     aria: 'World-model training loss, from 0.216 at iteration 50 to 0.035 at 20,000'
   });
+  }
 
   /* ---------- RWM ---------- */
-  C.barChart($('ch-rwm-falls'), {
+  bar('ch-rwm-falls', {
     series: [PPO, RWM], tableHead: 'Policy',
     rows: [
       { label: 'PPO, the starting walker', bars: [{ s: 'ppo', v: 1.8 }] },
@@ -64,7 +83,7 @@
     ],
     max: 100, ticks: [0, 25, 50, 75, 100], fmt: pct, unit: 'hands fallen in a 15 s walk', lab: '200px'
   });
-  C.barChart($('ch-rwm-kicks'), {
+  bar('ch-rwm-kicks', {
     series: [{ key: 'none', label: 'No policy', color: 'var(--neutral)' }, PPO, RWM], tableHead: 'Policy',
     rows: [
       { label: 'Holding still', bars: [{ s: 'none', v: 23 }] },
@@ -76,7 +95,7 @@
   });
 
   /* ---------- RWM-U ---------- */
-  C.barChart($('ch-u-tilt'), {
+  bar('ch-u-tilt', {
     series: [
       { key: 'sim', label: 'Simulator data only (RWM)', color: 'var(--rwm)' },
       { key: 'mix', label: '80% simulator + 20% real (RWM-U)', color: 'var(--rwmu)' }
@@ -88,7 +107,7 @@
     max: 3.2, ticks: [0, 1, 2, 3], fmt: function (v) { return v.toFixed(2) + '°'; }, tickFmt: function (v) { return v + '°'; },
     unit: 'error in tilt, 1 s ahead', lab: '170px'
   });
-  C.barChart($('ch-u-lambda'), {
+  bar('ch-u-lambda', {
     series: [PPO, RWMU], tableHead: 'Policy',
     rows: [
       { label: 'PPO, the fast walker', bars: [{ s: 'ppo', v: 0.6 }] },
@@ -109,7 +128,7 @@
       { label: 'PPO · table B', bars: [{ s: 'ppo', v: vals[1] }] },
       { label: 'RWM-U', bars: [{ s: 'rwmu', v: vals[2] }] }
     ];
-    C.barChart($(id), spec);
+    bar(id, spec);
   }
   realChart('ch-real-roll', [0.42, 0.39, 0.31], { max: 0.5, ticks: [0, 0.25, 0.5], fmt: function (v) { return v.toFixed(2); }, tickFmt: plain, unit: 'rad/s', tipUnit: 'rad/s' });
   realChart('ch-real-tilt', [12.0, 11.1, 9.9], { max: 15, ticks: [0, 5, 10, 15], fmt: function (v) { return v.toFixed(1) + '°'; }, tickFmt: function (v) { return v + '°'; } });
@@ -155,7 +174,7 @@
     ['thumbs-up', '👍'], ['peace', '✌️'], ['point', '☝️'], ['rock', '🤘'], ['call-me', '🤙'],
     ['vulcan', '🖖'], ['wave', '👋'], ['ok', '👌'], ['fist', '✊']
   ];
-  HANDS.forEach(function (h) { var im = new Image(); im.src = 'media/emoji/' + h[0] + '.png'; });
+  HANDS.forEach(function (h) { var im = new Image(); im.src = ROOT + 'media/emoji/' + h[0] + '.png'; });
   var lastHand = -1;
   var SKIP = 'a, button, input, textarea, select, summary, label, video, iframe, svg, .bslot, .tooltip, [role="button"]';
   var deg = function (a, b) { return (a + Math.random() * (b - a)).toFixed(1) + 'deg'; };
@@ -174,7 +193,7 @@
     pop.style.setProperty('--r1', deg(-4, 12));
     pop.style.setProperty('--r2', deg(-10, 4));
     var img = document.createElement('img');
-    img.src = 'media/emoji/' + HANDS[k][0] + '.png';
+    img.src = ROOT + 'media/emoji/' + HANDS[k][0] + '.png';
     img.alt = '';
     var emo = document.createElement('span');
     emo.className = 'emo';
@@ -188,8 +207,9 @@
   /* ---------- copy the BibTeX ---------- */
   document.querySelectorAll('.bib button').forEach(function (b) {
     b.addEventListener('click', function () {
-      var text = b.parentNode.querySelector('pre').textContent;
-      navigator.clipboard.writeText(text).then(function () {
+      var pre = b.parentNode.querySelector('pre');
+      if (!pre || !navigator.clipboard) return;
+      navigator.clipboard.writeText(pre.textContent).then(function () {
         b.textContent = 'Copied';
         setTimeout(function () { b.textContent = 'Copy'; }, 1500);
       });

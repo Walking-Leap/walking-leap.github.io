@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- draft: keep search engines out until the page is final, then delete this line -->
+<meta name="robots" content="noindex">
+<title>SuperMimic and Classic RL Methods on a Walking LEAP Hand · Walking LEAP</title>
+<meta name="description" content="Brik Meza's part of Walking LEAP: SuperMimic ported to a LEAP Hand that walks on its fingertips, and its compute claim tested against PPO, with TD3, SAC, FastTD3 and FastSAC as context. A COMP 765 course project at McGill University.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SuperMimic against PPO, TD3 and SAC on a walking hand">
+<meta property="og:description" content="SuperMimic ported to a walking LEAP Hand and compared with PPO, TD3 and SAC on the same task, reward, actor and four H100-hours.">
+<meta property="og:image" content="https://walking-leap.github.io/media/brik/supermimic-loop.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../media/emoji/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/brik.css">
+<link rel="stylesheet" href="../assets/palette.css">
+
+</head>
+<body>
+
+<div id="holo" aria-hidden="true">
+  <div class="film"></div>
+  <img class="float" src="../media/emoji/peace.png" alt="" style="left: 3%; top: 16%; --rot: -12deg">
+  <img class="float" src="../media/emoji/rock.png" alt="" style="right: 4%; top: 34%; --rot: 10deg; animation-delay: -4s">
+  <img class="float" src="../media/emoji/thumbs-up.png" alt="" style="left: 5%; bottom: 9%; --rot: 8deg; animation-delay: -8s">
+  <img class="float" src="../media/emoji/vulcan.png" alt="" style="right: 6%; bottom: 5%; --rot: -6deg; animation-delay: -11s">
+</div>
+
+<header class="top sub-page wrap" id="top">
+  <div class="crumbs"><a href="../">← Walking LEAP</a><a href="../rwm/">RWM and RWM-U →</a></div>
+  <h1>SuperMimic and Classic RL Methods on a Walking LEAP Hand</h1>
+  <p class="sub">SuperMimic trains a policy by backpropagating the return through a learned world model, and reports far fewer GPU-hours than PPO. We port it to a LEAP Hand that walks on its fingertips and repeat that comparison.</p>
+</header>
+
+<figure class="hero-video">
+  <video src="../media/brik/real-demo.mp4" poster="../media/brik/real-demo.jpg" controls muted loop playsinline preload="metadata"></video>
+  <figcaption><span class="tag t-real">REAL</span> The two deployed policies on the real hand, key by key: SuperMimic and the student distilled from PPO teachers.</figcaption>
+</figure>
+
+
+<main class="wrap">
+
+  <section id="method">
+    <h2>How it works</h2>
+    <figure>
+      <img class="light" style="background: #fff" src="../media/brik/supermimic-loop.png" alt="One SuperMimic iteration on the hand: collect data in the simulator, fit the world model on 8-step windows, improve the policy through 32 imagined steps; below, the same actor trained by PPO, TD3 and SAC" loading="lazy">
+      <figcaption>One training iteration: the policy collects data in the simulator, the world model is fit to 8-step windows of it, and the policy improves by backpropagating the return of 32 imagined steps through the frozen model. Flame: trained in that step; snowflake: held fixed. PPO, TD3 and SAC train the same actor.</figcaption>
+    </figure>
+  </section>
+
+  <section id="results">
+    <h2>Results</h2>
+    <p>SuperMimic's paper reports far fewer GPU-hours than PPO. On the hand, with the same task, reward, actor and four hours on one H100, the two end level at a score of 0.88, and PPO gets there sooner: it first reaches 0.75 after 1.1 hours, SuperMimic after 2.2. The score is the speed reached on each of the six keys as a share of the reference clip's, capped at 1 and averaged.</p>
+    <div class="grid2">
+      <div class="chart">
+        <div class="ct">Score during training</div>
+        <div class="cs">Trainer's test, 8 hands, six keys.</div>
+        <div id="ch-bk-curves"></div>
+      </div>
+      <div class="chart">
+        <div class="ct">Final policies</div>
+        <div class="cs">Paired test, 32 hands per key, nominal and randomized hand.</div>
+        <div id="ch-bk-final"></div>
+      </div>
+    </div>
+    <p>The world model itself is fast, 144 times the simulator, so that is not what slows SuperMimic down: the time goes to fitting the model and to taking one policy step per iteration, with a single clip to share the model over. SuperMimic does use fewer simulator steps (177 M against PPO's 948 M) and keeps the best score on a randomized hand, 0.75 against 0.62. SAC walks but ends behind both; TD3 walks only with a term that shows its actor the clip's joints (+Ref).</p>
+    <p class="note">All in simulation, one robot, one reference clip per key, one seed per method. The video shows two earlier policies on the real hand. The full report will be linked here.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap"><a href="../">Walking LEAP</a> · This project is part of COMP 765, World Models for Robotic Decision Making and Control, taught at McGill University in Fall 2026.</div>
+</footer>
+
+<script src="../assets/charts.js"></script>
+<script src="../assets/data-brik-run.js"></script>
+<script src="../assets/data-brik-bench.js"></script>
+<script src="../assets/data-brik-eff.js"></script>
+<script src="../assets/page.js"></script>
+<script src="../assets/brik.js"></script>
+</body>
+</html>

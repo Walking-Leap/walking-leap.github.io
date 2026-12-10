@@ -369,3 +369,78 @@ footer { position: relative; z-index: 1; color: var(--ink-3); font-size: 13.5px;
   .draft-banner { padding: 8px 118px 8px 14px; text-align: left; }
   header.top { padding-top: 64px; }
 }
+
+/* ==========================================================================
+   landing entry cards (index.html, section #work) and the subpages' compact
+   header. Added for the split into rwm/ and supermimic/; nothing above changes.
+   ========================================================================== */
+.entry-grid { display: grid; grid-template-columns: 1fr; gap: 18px; margin: 16px 0 10px; }
+@media (min-width: 760px) { .entry-grid { grid-template-columns: 1fr 1fr; } }
+a.entry-card {
+  position: relative; display: flex; flex-direction: column; gap: 8px; overflow: hidden;
+  border-radius: 18px; padding: 26px 22px 20px; color: var(--ink); text-decoration: none;
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-shadow), var(--glass-inset);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+a.entry-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--entry-accent, var(--accent)); }
+a.entry-mathias::before { background: linear-gradient(90deg, var(--ppo) 0 33.3%, var(--rwm) 33.3% 66.6%, var(--rwmu) 66.6% 100%); }
+a.entry-brik::before { background: var(--sm); }
+a.entry-card:hover, a.entry-card:focus-visible {
+  color: var(--ink); transform: translateY(-3px);
+  border-color: rgba(124, 58, 237, 0.35);
+  box-shadow: 0 14px 30px rgba(110, 70, 200, 0.16), var(--glass-inset);
+}
+a.entry-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.entry-who { color: var(--ink-3); font-size: 13px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }
+.entry-title { font-size: 24px; font-weight: 750; line-height: 1.2; letter-spacing: -0.3px; }
+.entry-chips { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13.5px; color: var(--ink-2); }
+.entry-chips i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+.entry-text { color: var(--ink-2); font-size: 15.5px; line-height: 1.5; }
+.entry-open {
+  align-self: flex-start; margin-top: auto; padding: 6px 16px; border-radius: 999px; font-size: 14.5px; font-weight: 650;
+  color: var(--accent); background: rgba(124, 58, 237, 0.08); border: 1px solid rgba(124, 58, 237, 0.28);
+  transition: background .15s ease;
+}
+.entry-open span { display: inline-block; transition: transform .15s ease; }
+a.entry-card:hover .entry-open, a.entry-card:focus-visible .entry-open { background: rgba(124, 58, 237, 0.16); }
+a.entry-card:hover .entry-open span, a.entry-card:focus-visible .entry-open span { transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce) { a.entry-card, .entry-open, .entry-open span { transition: none; } a.entry-card:hover { transform: none; } }
+
+/* the subpages' header: same parts, smaller, and the title links back to the landing page */
+header.top.compact { padding: 30px 0 8px; }
+header.top.compact h1 { font-size: clamp(32px, 5vw, 46px); }
+header.top.compact h1 a { color: inherit; text-decoration: none; }
+header.top.compact .title-row img { width: clamp(44px, 6vw, 62px); }
+header.top.compact .sub { margin-top: 8px; font-weight: 650; color: var(--ink); }
+header.top.compact .authors { margin-top: 10px; font-size: 18px; }
+
+/* ==========================================================================
+   minimal landing page (index.html): hero, two entry cards, team, cite.
+   ========================================================================== */
+header.top.hero { padding: clamp(48px, 10vh, 110px) 0 18px; }
+header.top.hero .sub { max-width: 30em; margin-left: auto; margin-right: auto; }
+main.landing { max-width: 880px; }
+main.landing section.quiet { border: 0; padding: 14px 0; margin: 0; }
+main.landing .entry-grid { gap: 22px; margin: 8px 0 22px; }
+main.landing a.entry-card { align-items: center; text-align: center; gap: 10px; padding: 34px 26px 26px; border-radius: 22px; min-height: 300px; }
+main.landing a.entry-card::before { height: 4px; }
+main.landing a.entry-mathias::before { background: linear-gradient(90deg, var(--rwm), var(--rwmu)); }
+.entry-hand { width: 72px; height: 72px; object-fit: contain; transition: transform .25s ease; }
+a.entry-card:hover .entry-hand, a.entry-card:focus-visible .entry-hand { transform: translateY(-4px) rotate(-6deg) scale(1.06); }
+main.landing .entry-title { font-size: clamp(24px, 3.4vw, 30px); }
+main.landing .entry-text { max-width: 24em; }
+main.landing .entry-who { margin-top: 2px; }
+main.landing .entry-open { align-self: center; margin-top: auto; }
+.landing-links { justify-content: center; margin: 0 0 6px; }
+main.landing .team { margin-top: 6px; }
+.cite-fold { max-width: 640px; margin: 0 auto; }
+.cite-fold > summary { cursor: pointer; text-align: center; color: var(--ink-3); font-size: 14.5px; font-weight: 650; list-style: none; padding: 6px 0; }
+.cite-fold > summary::-webkit-details-marker { display: none; }
+.cite-fold > summary::after { content: " ↓"; }
+.cite-fold[open] > summary::after { content: " ↑"; }
+@media (prefers-reduced-motion: reduce) { .entry-hand { transition: none; } a.entry-card:hover .entry-hand { transform: none; } }
+@media (prefers-color-scheme: dark) { .entry-hand { filter: invert(1); } }

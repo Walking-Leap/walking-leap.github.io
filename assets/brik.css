@@ -1,0 +1,44 @@
+/* Styles used only by supermimic/index.html. Everything else comes from style.css. */
+
+/* compact header */
+header.top.sub-page { padding: 34px 22px 6px; }
+header.top.sub-page h1 { font-size: clamp(28px, 4.6vw, 44px); letter-spacing: -0.8px; max-width: 900px; margin: 0 auto; }
+header.top.sub-page .sub { font-size: clamp(16px, 2vw, 18.5px); margin-top: 10px; }
+header.top.sub-page .authors { font-size: 18px; margin-top: 12px; }
+.crumbs { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; font-size: 14.5px; margin-bottom: 12px; }
+.crumbs a { text-decoration: none; font-weight: 600; }
+
+/* the three steps of the loop, in SuperMimic's colour */
+.steps.three .step { border-top-color: var(--sm); }
+@media (min-width: 760px) { .steps.three { grid-template-columns: repeat(3, 1fr); } }
+
+/* findings list with a verdict in front */
+ul.short { padding-left: 20px; }
+ul.short li { margin: 7px 0; }
+.verdict { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; padding: 1px 7px; border-radius: 4px; vertical-align: 1.5px; margin-right: 4px; white-space: nowrap; }
+.verdict.no { background: #f6dede; color: #8c1d1d; }
+.verdict.part { background: #fbeccb; color: #7a5200; }
+.verdict.yes { background: #d9f1e4; color: #14613f; }
+@media (prefers-color-scheme: dark) {
+  .verdict.no { background: #4a2222; color: #f3b9b9; }
+  .verdict.part { background: #46380f; color: #f0d48a; }
+  .verdict.yes { background: #173d2c; color: #a6e3c4; }
+}
+
+/* eight lines end close together: the numbers at the line ends are dropped, the tooltip and the table give them */
+#ch-bk-curves .lc text[style] { display: none; }
+
+/* tables with many numeric columns */
+table.data.tight td, table.data.tight th { padding-right: 14px; white-space: nowrap; }
+table.data td.sep, table.data th.sep { border-left: 1px solid var(--line); padding-left: 12px; }
+table.data tr.apart td { color: var(--ink-3); }
+/* grid children may shrink below their content, so wide tables scroll inside their own box */
+.grid2 > *, .grid3 > * { min-width: 0; }
+@media (max-width: 620px) { header.top.sub-page { padding-top: 58px; } }
+
+figure img.light.paper { background: #fff; padding: 8px; }
+
+/* the demo video under the header */
+.hero-video { margin: 22px auto 6px; max-width: 1060px; padding: 0 22px; position: relative; z-index: 1; }
+.hero-video video { display: block; width: 100%; height: auto; border-radius: 12px; background: #000; box-shadow: var(--glass-shadow); }
+.hero-video figcaption { color: var(--ink-3); font-size: 14px; margin-top: 6px; text-align: center; }
