@@ -6,7 +6,7 @@
 <!-- draft: keep search engines out until the page is final, then delete this line -->
 <meta name="robots" content="noindex">
 <title>PPO walker, RWM and RWM-U · Walking LEAP</title>
-<meta name="description" content="Walking LEAP: a LEAP Hand walks on its fingertips with PPO trained in simulation, then with PPO trained inside learned world models (RWM, RWM-U), tested on the real hand. A COMP 765 course project at McGill University.">
+<meta name="description" content="Walking LEAP, Mathias Desrochers's part: a LEAP Hand walks on its fingertips with PPO trained in simulation, then with PPO trained inside learned world models (RWM, RWM-U), tested on the real hand. A COMP 765 course project at McGill University.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Walking LEAP: PPO walker, RWM and RWM-U">
 <meta property="og:description" content="A LEAP Hand learns to walk on its fingertips: PPO, RWM and RWM-U, in simulation and on the real hand.">
@@ -38,6 +38,7 @@
   <div><span class="kicker">COMP 765 · McGill · Fall 2026</span></div>
   <div><span class="title-row"><img src="../media/emoji/logo.png" alt="" width="92" height="92"><h1><a href="../">Walking LEAP</a></h1></span></div>
   <p class="sub">PPO walker, RWM and RWM-U</p>
+  <div class="authors"><a href="https://github.com/MathiasDesrochers">Mathias Desrochers</a></div>
   <div class="affil">McGill University · COMP 765, World Models for Robotic Decision Making and Control · course project</div>
   <div class="buttons">
     <a class="btn ghost" href="../">← Walking LEAP</a>
@@ -98,7 +99,7 @@
       <ul>
         <li>A LEAP Hand V1, palm down, walks on its fingertips; one policy at 50 Hz drives its 16 joints from its encoders and an IMU on its back.</li>
         <li>PPO in simulation gives a walker that goes forward and steers. On the real hand it walks and turns both ways (63-98% of the asked turn rate), 1 fall in 6 min. <span class="tag t-real">REAL</span></li>
-        <li>SuperMimic on the hand: the method carries over. Same task, reward, network and 4 H100-hours as PPO from scratch: both end at a score of 0.88, PPO gets to 0.75 in 1.1 h and SuperMimic in 2.2 h; SuperMimic uses 5× fewer simulator steps. One seed each. <span class="tag t-sim">SIM</span></li>
+        <li>SuperMimic on the hand (Brik): the method carries over. Same task, reward, network and 4 H100-hours as PPO from scratch: both end at a score of 0.88, PPO gets to 0.75 in 1.1 h and SuperMimic in 2.2 h; SuperMimic uses 5× fewer simulator steps. One seed each. <span class="tag t-sim">SIM</span></li>
         <li>RWM: one world model predicts the walk well (2 mm off after 1 s), but PPO trained inside it exploits it: 32-72% of hands fall in the simulator. <span class="tag t-sim">SIM</span></li>
         <li>RWM-U: 6 min of real data halve the model's error on the real hand; with an ensemble and its penalty, PPO inside the models stays near the baseline (3.1% falls against 18.9% without) but doesn't beat it. On the hand it rocks less sideways than PPO and turns right less (different sessions).</li>
         <li>Framing: a course project. No "first" or "novel".</li>
@@ -191,7 +192,7 @@
     <p class="lede">A world model here is a network that predicts the hand's next state from its recent states and actions. Two ways to train a policy with one:</p>
     <div class="scroll-x">
       <table class="data">
-        <tr><th></th><th><i class="dot-key" style="background: var(--sm)"></i>SuperMimic [4]</th><th><i class="dot-key" style="background: var(--rwm)"></i>RWM [2] and RWM-U [3]</th></tr>
+        <tr><th></th><th><i class="dot-key" style="background: var(--sm)"></i>SuperMimic [4] (Brik)</th><th><i class="dot-key" style="background: var(--rwm)"></i>RWM [2] and RWM-U [3] (Mathias)</th></tr>
         <tr><td>The model</td><td>an MLP; fit on 8-step windows of the policy's own simulator data, while the policy trains</td><td>a GRU reading the last 32 steps; trained 8 steps ahead on its own predictions. RWM-U: an ensemble of 5</td></tr>
         <tr><td>How the policy learns</td><td>the return of 32 imagined steps is backpropagated through the frozen model into the policy; a critic covers what lies beyond</td><td>PPO on imagined rollouts. RWM-U: the reward minus λ × the ensemble's disagreement</td></tr>
         <tr><td>Data</td><td>the simulator, collected as the policy trains</td><td>recorded beforehand: the simulator; RWM-U adds 6 min of the real hand</td></tr>
@@ -201,7 +202,7 @@
   </section>
 
   <section id="rwm">
-    <div class="kicker">World model</div>
+    <div class="kicker">World model · Mathias</div>
     <h2><span class="bar" style="background: var(--rwm)"></span>RWM: PPO inside one world model</h2>
     <p class="lede">After Li, Krause and Hutter [2]: learn a neural copy of the simulator from recorded data, train PPO only in its imagined rollouts, then judge the policy in the real simulator.</p>
     <div class="steps">
