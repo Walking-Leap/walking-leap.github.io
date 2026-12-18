@@ -459,3 +459,16 @@ main.landing .team { margin-top: 6px; }
 .highlight figcaption .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 .highlight figcaption a { margin-left: auto; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .highlight .hl-text { flex-basis: 100%; }
+
+/* landing: the hardware page, one slim card under the two (index.html, #work) */
+main.landing a.entry-strip { display: flex; align-items: center; gap: 16px; margin: -4px 0 18px; padding: 16px 22px; border-radius: 18px;
+  color: var(--ink); text-decoration: none; background: var(--glass-strong); border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-shadow), var(--glass-inset); transition: transform .2s ease, border-color .2s ease; }
+main.landing a.entry-strip img { width: 44px; height: 44px; object-fit: contain; flex: none; }
+main.landing a.entry-strip .strip-text { color: var(--ink-2); font-size: 15px; line-height: 1.45; }
+main.landing a.entry-strip .strip-text b { display: block; color: var(--ink); font-size: 19px; }
+main.landing a.entry-strip .entry-open { margin: 0 0 0 auto; flex: none; }
+main.landing a.entry-strip:hover, main.landing a.entry-strip:focus-visible { transform: translateY(-2px); border-color: var(--accent-line); }
+main.landing a.entry-strip:hover .entry-open, main.landing a.entry-strip:focus-visible .entry-open { background: var(--ink); color: var(--bg); }
+@media (max-width: 560px) { main.landing a.entry-strip { flex-wrap: wrap; } main.landing a.entry-strip .entry-open { margin-left: 60px; } }
+@media (prefers-reduced-motion: reduce) { main.landing a.entry-strip { transition: none; } main.landing a.entry-strip:hover { transform: none; } }

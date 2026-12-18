@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" class="final">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- draft: keep search engines out until the page is final, then delete this line -->
+<meta name="robots" content="noindex">
+<title>The hardware · Walking LEAP</title>
+<meta name="description" content="The hardware of Walking LEAP: a LEAP Hand V1 walking on its fingertips, the IMU on its back, the printed IMU holder and foot cap (STL and STEP), and the motors measured against the simulator.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Walking LEAP: the hardware">
+<meta property="og:description" content="The LEAP Hand, its IMU, the printed parts with their files, and the motors measured against the simulator.">
+<meta property="og:image" content="https://walking-leap.github.io/media/hardware/real-hand.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../media/emoji/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/hardware.css">
+<link rel="stylesheet" href="../assets/palette.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<div class="ribbon-wrap"><div class="ribbon">🚧 Work in progress</div></div>
+
+<div id="holo" aria-hidden="true">
+  <div class="film"></div>
+  <img class="float" src="../media/emoji/peace.png" alt="" style="left: 3%; top: 16%; --rot: -12deg">
+  <img class="float" src="../media/emoji/rock.png" alt="" style="right: 4%; top: 34%; --rot: 10deg; animation-delay: -4s">
+  <img class="float" src="../media/emoji/thumbs-up.png" alt="" style="left: 5%; bottom: 9%; --rot: 8deg; animation-delay: -8s">
+  <img class="float" src="../media/emoji/vulcan.png" alt="" style="right: 6%; bottom: 5%; --rot: -6deg; animation-delay: -11s">
+</div>
+
+<header class="top compact wrap" id="top">
+  <div><span class="kicker">COMP 765 · McGill · Fall 2026</span></div>
+  <div><span class="title-row"><img src="../media/emoji/logo.png" alt="" width="92" height="92"><h1><a href="../">Walking LEAP</a></h1></span></div>
+  <p class="sub">The hardware</p>
+  <div class="affil">The hand, the IMU on its back, the printed parts and their files, and the motors measured against the simulator</div>
+  <div class="buttons">
+    <a class="btn ghost" href="../">← Walking LEAP</a>
+    <a class="btn ghost" href="../rwm/">PPO walker, RWM and RWM-U →</a>
+    <a class="btn ghost" href="../supermimic/">SuperMimic and Classic RL →</a>
+  </div>
+  <div class="legend-src">
+    <span><span class="src meas">measured</span> on our hand or our IMU</span>
+    <span><span class="src">datasheet</span> the maker's number</span>
+    <span><span class="src">estimate</span> calculated or guessed</span>
+    <span><span class="src">model</span> the simulator's number</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="hand">
+    <div class="kicker">At a glance</div>
+    <h2><span class="bar" style="background: var(--ink)"></span>The hand as it walks</h2>
+    <div class="hw-top">
+      <figure>
+        <img src="../media/hardware/real-hand.jpg" alt="The LEAP Hand standing palm down on a wooden table on three fingertips and its thumb, a grey printed holder with the IMU on its back, its cables leaving at the side" width="960" height="720">
+        <figcaption><span class="tag t-real">REAL</span> The hand standing on a table, the IMU in its printed holder on its back.</figcaption>
+      </figure>
+      <table class="kv">
+        <tr><td>Hand</td><td>LEAP Hand V1 [1], right: three fingers and a thumb, 16 Dynamixel XC330-M288-T servos, four per digit. Turned palm down, it stands and walks on its fingertips.</td></tr>
+        <tr><td>Feet</td><td>the four fingertips, with grip tape on the index, middle and ring tips; the thumb drags</td></tr>
+        <tr><td>Weight</td><td>about 0.80 kg with the IMU and its holder <span class="src">model</span><span class="why">not weighed yet</span></td></tr>
+        <tr><td>Sensing</td><td>the 16 joint encoders and one IMU on the back of the hand<span class="why">no camera, no touch sensing</span></td></tr>
+        <tr><td>Control</td><td>one policy at 50 Hz sends 16 joint position targets; the motors are written and read at 100 Hz, about 2 ms a round trip <span class="src meas">measured</span>; the IMU is read at 400 Hz</td></tr>
+        <tr><td>Motors</td><td>current-based position mode, gains 1200 / 0 / 600 (P / I / D); current capped at 450 mA, about 0.23 N·m <span class="src">estimate</span></td></tr>
+        <tr><td>Wiring</td><td>a USB adapter (ROBOTIS U2D2) to the motor bus at 4 Mbps, the IMU's own USB-C, and the 5 V power cable, which reads 5.4-5.5 V at rest <span class="src meas">measured</span><span class="why">the policy runs on a computer beside the table</span></td></tr>
+        <tr><td>Safety</td><td>the control loop lays the hand down or cuts the torque past 70° of tilt, a motor over 430 mA for 3 s, 60 °C, a motor error or a silent sensor; the driver adds joint and speed limits and a 0.5 s watchdog</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="imu">
+    <div class="kicker">Balance</div>
+    <h2><span class="bar" style="background: var(--ink)"></span>The IMU on its back</h2>
+    <p class="lede">The policy needs two things from the IMU: which way is down, and how fast the palm turns. The SYD Dynamics TM171 [2] works out its own orientation and sends both, over its own USB-C, 400 times a second.</p>
+    <div class="imu-grid">
+      <div>
+        <h3>The sensor <span class="src">datasheet</span></h3>
+        <table class="kv compact">
+          <tr><td>Size</td><td>40 × 34 × 12.6 mm</td></tr>
+          <tr><td>Mass</td><td>19 g</td></tr>
+          <tr><td>Power</td><td>5 V, 80 mA</td></tr>
+          <tr><td>Gyro</td><td>±1000 °/s</td></tr>
+          <tr><td>Accelerometer</td><td>±10 g</td></tr>
+          <tr><td>Roll and pitch</td><td>under 1° in motion</td></tr>
+          <tr><td>Ports</td><td>USB-C and a 5-pin serial port</td></tr>
+        </table>
+      </div>
+      <div>
+        <h3>Our settings</h3>
+        <table class="kv compact">
+          <tr><td>Rate</td><td>400 readings a second, 8 per policy step</td></tr>
+          <tr><td>Magnetometer</td><td>off: the policy never uses the heading</td></tr>
+          <tr><td>Gyro error filter</td><td>on</td></tr>
+          <tr><td>Accelerometer gain</td><td>2.08, the maker's value for robots</td></tr>
+          <tr><td>Sends</td><td>raw data, gravity, quaternion, status</td></tr>
+          <tr><td>Mounting</td><td>turned 90°: palm x = −IMU y, palm y = +IMU x, palm z = IMU z</td></tr>
+        </table>
+      </div>
+      <div>
+        <h3>Lying still <span class="src meas">measured</span></h3>
+        <table class="kv compact">
+          <tr><td>Readings lost</td><td>0 of 24,131 in a minute</td></tr>
+          <tr><td>Between two readings</td><td>2.50 ms, worst 3.97</td></tr>
+          <tr><td>Gyro noise</td><td>0.003-0.004 rad/s (std)</td></tr>
+          <tr><td>"Down" wanders</td><td>under 0.04° in a minute</td></tr>
+          <tr><td>Heading drift, no magnetometer</td><td>0.62° in 34 min</td></tr>
+          <tr><td>Its own quality grade</td><td>5 of 5</td></tr>
+        </table>
+      </div>
+    </div>
+    <ul>
+      <li><b>On the hand,</b> in the first scripted stand, the IMU's gyro (its x and y axes) followed the simulator's given the same motor commands (slope 0.98, correlation 0.99), and its "down" stayed within 1.4° of the simulator's on average. <span class="src meas">measured</span></li>
+      <li><b>How good it must be:</b> in the simulator, the first learned animation (22 s) finished all 128 tries with an IMU up to 60 ms late or mounted up to 5° off, and none with one axis flipped. <span class="src">model</span></li>
+      <li><b>Not measured:</b> anything while walking, and the delay from a motion to its reading (about 5 ms, a guess).</li>
+    </ul>
+  </section>
+
+  <section id="parts">
+    <div class="kicker">Files</div>
+    <h2><span class="bar" style="background: var(--ink)"></span>Printed parts</h2>
+    <p class="lede">Two parts, both in the code repository's <a href="https://github.com/BrikHMP18/walking-leap/tree/main/hardware"><code>hardware/</code></a> folder: STL to print, STEP to edit, in millimetres. Drag a part to turn it.</p>
+    <div class="parts">
+
+      <div class="part card">
+        <h3>IMU holder (v4)</h3>
+        <div class="views">
+          <figure>
+            <img class="light" src="../media/hardware/imu-mount-in-use.jpg" alt="Render of the IMU holder on the hand's lid: the cover over the IMU board, three bolts with nuts in hex pockets, the USB plug and cable leaving at the side" loading="lazy" style="background: #fff">
+            <figcaption>On the hand's lid (render; grey: the lid)</figcaption>
+          </figure>
+          <figure>
+            <div class="stl-view" data-stl="../media/hardware/wl-imu-mount-v4-cover.stl" data-color="#6b6962" data-zoom="0.78">
+              <img src="../media/hardware/imu-mount-cover.jpg" alt="The holder's cover as printed, roof down: three bosses with bolt holes and four pegs" loading="lazy">
+              <span class="hint3d">drag to turn</span>
+            </div>
+            <figcaption>The cover, as printed</figcaption>
+          </figure>
+        </div>
+        <ul>
+          <li>Holds the TM171 flat and stiff on the back of the palm: a cover over the board and a thin pad under it, on three of the lid's eight M6 holes.</li>
+          <li>Three M6 flat-head bolts (12 or 16 mm) go in from inside the palm, their nuts in the cover's hex pockets. Four pegs go through the IMU's own M2 holes. Nothing covers the USB-C plug.</li>
+          <li>The board is turned 90° (pins to the thumb side, USB-C out by the ring side) and centred on the lid's bolt square; nothing sticks out on the wrist side.</li>
+          <li>Print: PETG, 0.20 mm layers, 4 walls, 15 % infill. The cover roof down, tree supports under its three bosses only; the pad flat, no supports. About 11 g and 4 g as sliced. <span class="src">estimate</span></li>
+          <li>v4 is v3 (printed, fits) with room for a 5-pin header soldered on the board.</li>
+          <li>In the simulator: 58 g on the back of the hand (IMU, holder, bolts and USB plug), centred about 7 mm above the lid. <span class="src">model</span></li>
+        </ul>
+        <div class="files">
+          <a class="btn ghost" href="https://github.com/BrikHMP18/walking-leap/raw/main/hardware/imu_mount/wl-imu-mount-v4-cover.stl">Cover STL</a>
+          <a class="btn ghost" href="https://github.com/BrikHMP18/walking-leap/raw/main/hardware/imu_mount/wl-imu-mount-v4-cover.step">Cover STEP</a>
+          <a class="btn ghost" href="https://github.com/BrikHMP18/walking-leap/raw/main/hardware/imu_mount/wl-imu-mount-v4-pad.stl">Pad STL</a>
+          <a class="btn ghost" href="https://github.com/BrikHMP18/walking-leap/raw/main/hardware/imu_mount/wl-imu-mount-v4-pad.step">Pad STEP</a>
+        </div>
+        <div class="lic">MIT licence: it only bolts to the hand.</div>
+      </div>
+
+      <div class="part card">
+        <h3>Foot cap (v4)</h3>
+        <div class="views">
+          <figure>
+            <img class="light" src="../media/hardware/foot-sock-in-use.jpg" alt="The foot cap (orange) on the end of a stock LEAP fingertip (grey)" loading="lazy" style="background: #fff">
+            <figcaption>On a stock fingertip (render; grey: the tip)</figcaption>
+          </figure>
+          <figure>
+            <div class="stl-view" data-stl="../media/hardware/wl-foot-sock-v4.stl" data-color="#d8d2c0">
+              <img src="../media/hardware/foot-sock-print.jpg" alt="The foot cap as printed, opening down" loading="lazy">
+              <span class="hint3d">drag to turn</span>
+            </div>
+            <figcaption>The cap, as printed</figcaption>
+          </figure>
+        </div>
+        <ul>
+          <li>A short TPU cap over the last 16 mm of a stock LEAP fingertip. It keeps the tip's shape (flat pad, round end), so the hand can still grasp. Four of the same.</li>
+          <li>18.2 mm tall, 26.2 × 23.2 mm outside; its opening 23.6 × 20.3 mm, a 1.5 % squeeze on the tip.</li>
+          <li>Print: TPU 95A, dry, opening down, no supports, 0.16 mm layers, 3 walls, 100 % infill. About 3 g. <span class="src">estimate</span></li>
+          <li>v2, a full skin, was printed and a bit too tight; v3 went too low on the finger; v4 keeps only the end.</li>
+          <li>The simulator has its shape as an option, its grip randomized from 0.4 to 0.9: it hasn't been measured. <span class="src">model</span></li>
+        </ul>
+        <div class="files">
+          <a class="btn ghost" href="https://github.com/BrikHMP18/walking-leap/raw/main/hardware/foot_sock/wl-foot-sock-v4.stl">STL</a>
+          <a class="btn ghost" href="https://github.com/BrikHMP18/walking-leap/raw/main/hardware/foot_sock/wl-foot-sock-v4.step">STEP</a>
+        </div>
+        <div class="lic">CC BY-SA 4.0: it follows the LEAP Hand's fingertip [1].</div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="motors">
+    <div class="kicker">Reality check</div>
+    <h2><span class="bar" style="background: var(--ink)"></span>The motors: the simulator against the real hand</h2>
+    <p class="lede">The simulator's default motor model against the real servos, measured with the fingers moving in the air, one run a setting.</p>
+    <div class="scroll-x">
+    <table class="data">
+      <tr><th></th><th>Simulator</th><th>Real hand</th><th>From</th></tr>
+      <tr><td>Torque cap</td><td>0.5 N·m</td><td>about 0.23 N·m (450 mA)</td><td><span class="src">estimate</span> from ROBOTIS' data</td></tr>
+      <tr><td>Stiffness</td><td>3.0 N·m/rad</td><td>1.2-1.4 at our gains in the air; acts like 2.2-3.0 under load</td><td><span class="src meas">measured</span> fitted</td></tr>
+      <tr><td>Lag at 1 Hz</td><td>41 ms</td><td>42-45 ms at our gains (36-38 at 2100 / 0 / 1900)</td><td><span class="src meas">measured</span></td></tr>
+      <tr><td>Tracking error at 1 and 2 Hz</td><td>27 and 54 mrad</td><td>25-28 and 50-53 mrad (at 2100 / 0 / 1900)</td><td><span class="src meas">measured</span></td></tr>
+      <tr><td>Top speed</td><td>8.5 rad/s</td><td>6.8-8.5 rad/s (65-81 rpm)</td><td>sellers' listings</td></tr>
+      <tr><td>Supply</td><td>5.0 V</td><td>5.4-5.5 V at rest</td><td><span class="src meas">measured</span></td></tr>
+      <tr><td>Thumb joint limits</td><td>shifted by one joint in the stock model</td><td>LEAP's own (its URDF and SDK agree), used in our as-built model</td><td>LEAP's files</td></tr>
+      <tr><td>Fingertip grip</td><td>0.5</td><td>not measured; randomized in training</td><td></td></tr>
+      <tr><td>Mass of the bare hand</td><td>0.746 kg</td><td>not weighed</td><td></td></tr>
+    </table>
+    </div>
+
+    <h3>The first stand, open loop</h3>
+    <p class="note">Five keyframes, no policy: the hand lying palm down kneels, folds its thumb under, stands 6 s and lies back down. The same motor commands on the real hand and in the simulator.</p>
+    <div class="scroll-x">
+    <table class="data">
+      <tr><th></th><th>Real hand <span class="src meas">measured</span></th><th>Simulator, same commands</th></tr>
+      <tr><td>Palm tilt, standing</td><td>1.4°</td><td>0.9°</td></tr>
+      <tr><td>Palm height, standing</td><td>128 mm (from the joint angles and the IMU)</td><td>127 mm</td></tr>
+      <tr><td>"Down" over the whole run</td><td colspan="2">1.4° apart on average, under 2.3° 95 % of the time</td></tr>
+      <tr><td>Hardest motor, standing</td><td>127 mA (ring finger, middle joint)</td><td></td></tr>
+      <tr><td>Peak on the way up</td><td>380 mA, for an instant</td><td>at its cap too</td></tr>
+      <tr><td>Motor temperature</td><td>21-23 °C before and after</td><td></td></tr>
+    </table>
+    </div>
+
+    <h3>Not measured yet</h3>
+    <ul>
+      <li>The hand's weight with everything on.</li>
+      <li>The cables' pull: training guesses up to 0.15 N.</li>
+      <li>The fingertips' grip on the table, and the joints' backlash.</li>
+      <li>The torque per milliamp under load: it sets the real torque cap.</li>
+    </ul>
+  </section>
+
+  <section id="refs">
+    <div class="kicker">Sources</div>
+    <h2>References</h2>
+    <ol class="refs">
+      <li>K. Shaw, A. Agarwal, D. Pathak. LEAP Hand: Low-Cost, Efficient, and Anthropomorphic Hand for Robot Learning. Robotics: Science and Systems (RSS), 2023. <a href="https://v1.leaphand.com/">site</a></li>
+      <li>SYD Dynamics. TransducerM TM171 AHRS. <a href="https://www.syd-dynamics.com/transducerm_tm151-tm171/">product page</a></li>
+    </ol>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap"><a href="../">Walking LEAP</a> · This project is part of COMP 765, World Models for Robotic Decision Making and Control, taught at McGill University in Fall 2026.</div>
+</footer>
+
+<script src="../assets/page.js"></script>
+<script type="module" src="../assets/stl-view.js"></script>
+</body>
+</html>

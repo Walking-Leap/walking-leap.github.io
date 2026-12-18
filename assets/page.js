@@ -177,7 +177,7 @@
   ];
   HANDS.forEach(function (h) { var im = new Image(); im.src = ROOT + 'media/emoji/' + h[0] + '.png'; });
   var lastHand = -1;
-  var SKIP = 'a, button, input, textarea, select, summary, label, video, iframe, svg, .bslot, .tooltip, [role="button"]';
+  var SKIP = 'a, button, input, textarea, select, summary, label, video, iframe, svg, canvas, .stl-view, .bslot, .tooltip, [role="button"]';
   var deg = function (a, b) { return (a + Math.random() * (b - a)).toFixed(1) + 'deg'; };
   document.addEventListener('click', function (e) {
     if (e.button !== 0) return;

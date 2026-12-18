@@ -13,6 +13,9 @@ Plain HTML, CSS and JavaScript; no build step. GitHub Pages serves the `main` br
 | `index.html` | Landing page: title, authors (equal contribution), the highlight (one real-hand video from each part: `media/videos/rwmu-reel.mp4` and `media/brik/real-demo.mp4`), the two entry cards, code and models, team, cite | shared |
 | `rwm/index.html` | Demos, the robot, PPO walker, RWM, RWM-U, simulator against real hand, bloopers, acknowledgements | Mathias |
 | `supermimic/index.html` | SuperMimic against PPO, TD3 and SAC | Brik |
+| `hardware/index.html` | The hand's specs, the IMU, the printed parts (3D views, links to the code repo's `hardware/` files), the motors against the simulator | shared (written by Mathias) |
+| `assets/hardware.css`, `assets/stl-view.js` | Styles of `hardware/`; its 3D views (three.js 0.170 from jsDelivr, through the page's import map, loaded only when a view is near the screen; the picture stays if it fails) | Mathias |
+| `media/hardware/` | The hardware page's photo, the parts' renders and copies of their STL files for the 3D views | Mathias |
 | `assets/style.css`, `assets/charts.js`, `assets/page.js` | Theme, chart library, charts of the landing page and of `rwm/` | shared (written by Mathias) |
 | `assets/palette.css` | Colours and typeface only (one light theme: paper background, near-black ink, Space Grotesk from Google Fonts); loaded last on every page | shared |
 | `assets/brik.css`, `assets/brik.js`, `assets/data-brik-*.js` | Styles, charts and data of `supermimic/` | Brik |
