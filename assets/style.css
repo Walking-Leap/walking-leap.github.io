@@ -444,3 +444,18 @@ main.landing .team { margin-top: 6px; }
 .cite-fold[open] > summary::after { content: " ↑"; }
 @media (prefers-reduced-motion: reduce) { .entry-hand { transition: none; } a.entry-card:hover .entry-hand { transform: none; } }
 @media (prefers-color-scheme: dark) { .entry-hand { filter: invert(1); } }
+
+/* ==========================================================================
+   landing highlight (index.html, #highlight): one real-hand video from each
+   part, side by side under the title (stacked on a phone), wider than main.
+   ========================================================================== */
+.highlight { position: relative; z-index: 1; max-width: 1060px; margin: 8px auto 6px; padding: 0 22px;
+  display: grid; grid-template-columns: 1fr; gap: 22px; }
+@media (min-width: 760px) { .highlight { grid-template-columns: 1fr 1fr; } }
+.highlight figure { margin: 0; min-width: 0; }
+.highlight video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: #000; box-shadow: var(--glass-shadow); }
+.highlight figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 10px; padding: 0 2px; font-size: 14.5px; line-height: 1.45; color: var(--ink-2); }
+.highlight figcaption b { color: var(--ink); font-size: 16.5px; }
+.highlight figcaption .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.highlight figcaption a { margin-left: auto; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.highlight .hl-text { flex-basis: 100%; }

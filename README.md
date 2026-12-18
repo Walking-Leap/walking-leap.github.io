@@ -10,14 +10,14 @@ Plain HTML, CSS and JavaScript; no build step. GitHub Pages serves the `main` br
 
 | Path | What it is | Owner |
 |---|---|---|
-| `index.html` | Landing page: title, authors (equal contribution), the two entry cards, code and models, team, cite | shared |
+| `index.html` | Landing page: title, authors (equal contribution), the highlight (one real-hand video from each part: `media/videos/rwmu-reel.mp4` and `media/brik/real-demo.mp4`), the two entry cards, code and models, team, cite | shared |
 | `rwm/index.html` | Demos, the robot, PPO walker, RWM, RWM-U, simulator against real hand, bloopers, acknowledgements | Mathias |
 | `supermimic/index.html` | SuperMimic against PPO, TD3 and SAC | Brik |
 | `assets/style.css`, `assets/charts.js`, `assets/page.js` | Theme, chart library, charts of the landing page and of `rwm/` | shared (written by Mathias) |
 | `assets/palette.css` | Colours and typeface only (one light theme: paper background, near-black ink, Space Grotesk from Google Fonts); loaded last on every page | shared |
 | `assets/brik.css`, `assets/brik.js`, `assets/data-brik-*.js` | Styles, charts and data of `supermimic/` | Brik |
 | `media/` | Images and videos; `media/brik/` holds Brik's figures and the real-hand demo video | by subfolder |
-| `media/videos/` | Demo clips (`ppo-1.mp4` to `-3`, `supermimic-1.mp4` to `-3`, `rwmu-1.mp4` to `-3`); a slot shows a placeholder until its file exists | each his own |
+| `media/videos/` | Demo clips (`ppo-1.mp4` to `-3`, `rwmu-1.mp4` to `-6`, and `rwmu-reel.mp4` for the landing page's highlight); a slot shows a placeholder until its file exists | each his own |
 
 ## Working without conflicts
 

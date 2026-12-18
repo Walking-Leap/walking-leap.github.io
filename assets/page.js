@@ -161,6 +161,7 @@
     v.addEventListener('loadedmetadata', function () {
       slot.classList.add('has-video');
       if (still) { v.controls = true; return; }
+      if (io) { io.observe(v); return; } /* like the others: plays only while on screen */
       var p = v.play();
       if (p && p.catch) p.catch(function () {});
     });
