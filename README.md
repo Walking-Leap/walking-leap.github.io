@@ -35,7 +35,7 @@ Plain HTML, CSS and JavaScript; no build step. GitHub Pages serves the `main` br
 python3 -m http.server 8000   # then open http://localhost:8000/
 ```
 
-Add `?final` to an address to hide the yellow note boxes. The page asks search engines not to index it (`<meta name="robots" content="noindex">`); remove that line from each page when it is final.
+The yellow note boxes are hidden on every page (`class="final"` on `<html>`). The site is public and open to search engines since 2026-12-18: `robots.txt` points to `sitemap.xml` (add a page there when you add one).
 
 ## Data behind Brik's charts
 

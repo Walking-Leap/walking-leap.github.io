@@ -3,8 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- draft: keep search engines out until the page is final, then delete this line -->
-<meta name="robots" content="noindex">
 <title>PPO walker, RWM and RWM-U · Walking LEAP</title>
 <meta name="description" content="Walking LEAP: a LEAP Hand walks on its fingertips with PPO trained in simulation, then with PPO trained inside learned world models (RWM, RWM-U), tested on the real hand. A COMP 765 course project at McGill University.">
 <meta property="og:type" content="website">
@@ -21,8 +19,6 @@
 
 </head>
 <body>
-
-<div class="ribbon-wrap"><div class="ribbon">🚧 Work in progress</div></div>
 
 <div id="holo" aria-hidden="true">
   <div class="film"></div>
@@ -56,23 +52,6 @@
     <div class="kicker">Videos</div>
     <h2>Demos</h2>
     <div class="vrow">
-      <div class="vrow-head"><span class="dot" style="background: var(--ppo)"></span><b>PPO</b><span>the baseline</span><a href="#ppo">how it works →</a></div>
-      <div class="vgrid">
-        <div class="slot" data-video="../media/videos/ppo-1.mp4">
-          <div class="frame"><div class="ph"><img src="../media/emoji/wave.png" alt=""><span>Video coming soon</span></div></div>
-          <div class="slot-cap"><b>Walking forward</b> <span class="tag t-real">REAL</span></div>
-        </div>
-        <div class="slot" data-video="../media/videos/ppo-2.mp4">
-          <div class="frame"><div class="ph"><img src="../media/emoji/call-me.png" alt=""><span>Video coming soon</span></div></div>
-          <div class="slot-cap"><b>Turning</b> <span class="tag t-real">REAL</span></div>
-        </div>
-        <div class="slot" data-video="../media/videos/ppo-3.mp4">
-          <div class="frame"><div class="ph"><img src="../media/emoji/thumbs-up.png" alt=""><span>Video coming soon</span></div></div>
-          <div class="slot-cap"><b>Joystick steering</b> <span class="tag t-real">REAL</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="vrow">
       <div class="vrow-head"><span class="dot" style="background: var(--rwmu)"></span><b>RWM-U</b><span>world model + real data</span><a href="#rwmu">how it works →</a></div>
       <div class="vgrid">
         <div class="slot" data-video="../media/videos/rwmu-1.mp4">
@@ -101,7 +80,6 @@
         </div>
       </div>
     </div>
-    <div class="draft"><b>Videos</b>The RWM-U clips are his phone videos of 12-07 (20:33-20:37), at 1× speed. The PPO row still waits for clips of the PPO walker: put them in <code>media/videos/</code> as <code>ppo-1.mp4</code> to <code>ppo-3.mp4</code> (left to right), each slot shows its video by itself once the file is there. The titles are placeholders, rename them as you like.</div>
   </section>
 
   <section id="tldr" class="pending">
@@ -380,17 +358,11 @@
     </div>
   </section>
 
-  <section id="thanks" class="pending">
+  <section id="thanks">
     <div class="kicker">Thanks</div>
     <h2>Acknowledgements</h2>
-    <div class="draft"><b>Your words, 2 or 3 lines</b>Facts to draw from:
-      <ul>
-        <li>Inspired by Fingers as Legs [1] (Soft Robotics Lab, ETH Zurich): an off-the-shelf five-finger hand walking on its fingers. Ours has one finger fewer.</li>
-        <li>Our first joystick walkers used their footprint reward.</li>
-        <li>Their paper compares their hand to Thing from The Addams Family: a nod in words is fine; no Thing pictures, no ETH logo, and no side-by-side of numbers (different hands, different tasks).</li>
-        <li>Also: Pollen Robotics' Microduck [11] (the idea of a small robot with tricks as swappable policies); the LEAP Hand [8]; mjlab [10]; Brik's SuperMimic port follows the paper and the structure of its reference code (Apache-2.0).</li>
-      </ul>
-    </div>
+    <p>Walking LEAP was Brik's idea. Mathias built the hardware side: the IMU on the back of the hand, its printed holder, and the setup that runs the real hand.</p>
+    <p>The project is inspired by Fingers as Legs [1] from ETH Zurich's Soft Robotics Lab, where an off-the-shelf five-finger hand walks on its fingers; ours has one finger fewer. Our first joystick walkers used their footprint reward. Thanks also to the LEAP Hand [8], mjlab [10] and Pollen Robotics' Microduck [11], whose small robot with tricks as swappable policies shaped our demo.</p>
   </section>
 
   <section id="refs">
